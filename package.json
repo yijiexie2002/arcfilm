@@ -1,0 +1,20 @@
+{
+  "name": "arcfilm",
+  "version": "1.0.0",
+  "description": "一句话生成宣传片。27 个匹配剪辑镜头、弧形题字、音乐对点与循环片尾。",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "film": "node src/cli.js",
+    "demo": "node src/cli.js render examples/zixing",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
+  }
+}

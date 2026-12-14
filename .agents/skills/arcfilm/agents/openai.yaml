@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArcFilm · 一句话宣传片"
+  short_description: "从一句中文主题到写实分镜、弧面题字、音乐卡点与循环短片"
+  default_prompt: "用 $arcfilm 做一支泉州的旅游宣传片。"
