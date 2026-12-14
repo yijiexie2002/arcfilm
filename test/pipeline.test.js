@@ -192,3 +192,20 @@ test('an editable Zixing plan preserves subjects without enabling plate-specific
   assert.equal(film.title, '湖南·资兴')
   assert.ok(film.shots.every((s) => !['sunrise', 'lake', 'sunset'].includes(s.effect)))
 })
+
+test('only the matching soundtrack AND unmodified edit can recall all 29 marked onsets', () => {
+  const { markedBeats } = require('../src/render')
+  const { track } = require('../assets/rhythm.json')
+  const film = readFilm(example),
+    frames = timeline(film).map((c) => c.frame)
+  const correct = () => 'SHA256=' + track.sha256
+  const cues = timeline(film, markedBeats(film, frames, correct))
+  assert.equal(cues.filter((c) => c.onset != null).length, 29)
+  assert.ok(cues.slice(1).every((c) => Math.abs(c.frame / film.fps - c.onset) < 0.017501))
+  assert.equal(
+    markedBeats(film, frames, () => 'SHA256=other'),
+    undefined,
+  )
+  frames[2]++
+  assert.equal(markedBeats(film, frames, correct), undefined)
+})

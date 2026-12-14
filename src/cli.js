@@ -136,7 +136,8 @@ async function main(args = process.argv.slice(2)) {
   })
   console.log('逐镜预览　' + path.join(r.out, 'contact.jpg'))
   if (r.video) console.log('视频文件　' + r.video)
-  if (v.music && v.sync !== 'fixed')
+  if (r.marked) console.log('复用人工对点　' + (r.cues.length - 1) + ' / ' + (r.cues.length - 1))
+  else if (v.music && v.sync !== 'fixed')
     console.log(
       '匹配起音　' + r.cues.filter((c) => c.onset != null).length + ' / ' + (r.cues.length - 1),
     )

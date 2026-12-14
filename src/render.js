@@ -6,9 +6,27 @@ const { effects } = require('./effects')
 const { artwork } = require('./closing')
 const { compose } = require('./compose')
 const { study } = require('./draft')
+const rhythm = require('../assets/rhythm.json')
 const { align } = require('./audio')
-const { findEncoder, encode } = require('./encode')
+const { findEncoder, encode, hashAudio } = require('./encode')
 const { timeline, writeTimeline, readFilm, imagePath } = require('./project')
+
+// Editor-marked onsets take precedence only for the exact source audio and
+// the exact edit grid. A changed cut or re-encoded track uses normal detection.
+function markedBeats(film, frames, fingerprint) {
+  const track = rhythm.track
+  if (!track || film.fps !== rhythm.fps || film.totalFrames !== rhythm.totalFrames) return
+  const grid = [...rhythm.frames, ...rhythm.end]
+  if (frames.length !== grid.length || !frames.every((f, i) => f === grid[i])) return
+  if (
+    track.onsets.length !== frames.length ||
+    !track.onsets.every((s, i) =>
+      i === 0 ? s === null : Number.isFinite(s) && Math.round(s * film.fps) === frames[i],
+    )
+  )
+    return
+  if (fingerprint() === 'SHA256=' + track.sha256) return { frames, onsets: track.onsets }
+}
 
 function prepareShot(shot, cue, fps) {
   const [fx, fy] = Array.isArray(shot.focus) ? shot.focus : [0.5, 0.5],
@@ -123,16 +141,20 @@ async function render(
     bin = !proof || music ? findEncoder() : null
   checkText(film, faces)
   const { fps, totalFrames } = film
-  let beats
+  let beats,
+    marked = false
   if (music) {
+    const original = timeline(film).map((c) => c.frame)
     const points = align({
       ffmpeg: bin,
       audio: music,
-      frames: timeline(film).map((c) => c.frame),
+      frames: original,
       fps,
       totalFrames,
     })
-    if (sync === 'auto') beats = points
+    beats = markedBeats(film, original, () => hashAudio(bin, music))
+    marked = Boolean(beats)
+    if (!marked && sync === 'auto') beats = points
   }
   const cues = timeline(film, beats)
   out = path.resolve(
@@ -148,6 +170,6 @@ async function render(
   fs.writeFileSync(path.join(out, 'first.jpg'), results.first)
   fs.writeFileSync(path.join(out, 'contact.jpg'), results.contact)
   writeTimeline(out, film, cues)
-  return { out, video: proof ? null : video, cues, faces }
+  return { out, video: proof ? null : video, cues, faces, marked }
 }
-module.exports = { render }
+module.exports = { render, markedBeats }
