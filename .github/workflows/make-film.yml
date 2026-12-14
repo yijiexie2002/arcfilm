@@ -1,0 +1,71 @@
+name: Make a film
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 主题（资兴出无声样片，泉州等主题出分镜预演。请勿填写私密信息）
+        type: string
+        required: true
+        default: 资兴
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: 渲染并打包
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: 安装中文字体、FFmpeg 和渲染依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: 生成无声视频和分镜
+        env:
+          TOPIC: ${{ inputs.topic }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${TOPIC//[[:space:]]/}" || ${#TOPIC} -gt 120 || "$TOPIC" == *$'\n'* || "$TOPIC" == *$'\r'* ]]; then
+            echo "::error::请填写一行简短的主题，最多 120 个字符。"
+            exit 1
+          fi
+          # 独立目录里只有本次生成的项目。-- 后的主题始终是一个位置参数。
+          cd "$(mktemp -d)"
+          out="$RUNNER_TEMP/arcfilm-export"
+          node "$GITHUB_WORKSPACE/src/cli.js" --out "$out" -- "$TOPIC"
+          if [[ -s "$out/film.mp4" ]]; then
+            cp "$GITHUB_WORKSPACE/examples/zixing/film.json" "$out/"
+          else
+            test -s "$out/draft.mp4"
+            cp projects/*/film.json "$out/"
+          fi
+          test -s "$out/storyboard.md"
+          test -s "$out/contact.jpg"
+
+      - name: 打包供下载
+        id: bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arcfilm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/arcfilm-export/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+      - name: 在摘要中添加下载链接
+        env:
+          BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
+        run: |
+          printf '## [下载无声视频和分镜（ZIP）](%s)\n\n请在 7 天内下载。解压后先打开 MP4，再看 `storyboard.md`。\n' "$BUNDLE_URL" >> "$GITHUB_STEP_SUMMARY"

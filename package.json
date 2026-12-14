@@ -5,16 +5,44 @@
   "license": "MIT",
   "private": true,
   "type": "commonjs",
-  "engines": { "node": ">=20" },
+  "bin": {
+    "arcfilm": "src/cli.js"
+  },
+  "files": [
+    "src/*.js",
+    "assets/rhythm.json",
+    "examples/zixing/film.json",
+    "examples/zixing/images/*.jpg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "film": "node src/cli.js",
-    "demo": "node src/cli.js render examples/zixing",
-    "test": "node --test"
+    "demo": "node src/cli.js demo",
+    "test": "node --test",
+    "brand": "node scripts/brand.js"
   },
   "dependencies": {
     "@napi-rs/canvas": "0.1.100"
   },
   "optionalDependencies": {
     "@ffmpeg-installer/ffmpeg": "1.1.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yijiexie2002/arcfilm.git"
+  },
+  "homepage": "https://github.com/yijiexie2002/arcfilm#readme",
+  "bugs": {
+    "url": "https://github.com/yijiexie2002/arcfilm/issues"
+  },
+  "keywords": [
+    "video",
+    "storyboard",
+    "match-cut",
+    "ffmpeg",
+    "codex-skill",
+    "generative-art"
+  ]
 }

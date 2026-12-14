@@ -1,87 +1,92 @@
-# ArcFilm · 一句话宣传片
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/arcfilm-dark.png">
+    <img src="docs/arcfilm-light.png" width="274" alt="ArcFilm">
+  </picture>
+  <p><strong>一句话，做一支宣传片。</strong></p>
+  <p>用 27 个镜头讲一座城。选题、分镜、AI 生图、逐镜题字、音乐卡点与循环剪辑。</p>
+  <p>
+    <a href="#一句话开拍">一句话开拍</a>　·　
+    <a href="docs/actions.md">免安装试跑</a>　·　
+    <a href="docs/directing.md">导演指南</a>　·　
+    <a href="docs/en.md">English</a>
+  </p>
+  <a href="https://github.com/yijiexie2002/arcfilm/releases/download/v1.0.0/ArcFilm-Zixing-1080p.mp4">
+    <img src="docs/preview.webp" width="768" alt="湖南资兴。山脊切到日出，再切到一颗枇杷，20 秒无声循环预览">
+  </a>
+  <p><b>湖南 · 资兴</b>　 /　 20 秒　 /　 25 fps　 /　 <a href="https://github.com/yijiexie2002/arcfilm/releases/download/v1.0.0/ArcFilm-Zixing-1080p.mp4">下载 1080p 无声样片</a></p>
+</div>
 
-> 做一支泉州的旅游宣传片。想拍清晨的渔港、蟳埔的簪花和深夜的南音。
+山脊、枇杷、米粉碗沿、荷瓣和拱坝，轮廓都在画面中央隆起。每次切镜，眼睛留在同一个位置，眼前的东西却完全变了。这就是 ArcFilm 的剪辑方法。
 
-ArcFilm 把一句话变成一套可以反复修改的短片工程。选题、分镜、生图、构图校准、题字、配乐对点和视频导出都围绕一个 `film.json` 工作。
+这支样片的 [27 张 AI 底图](examples/zixing/images)、[完整分镜和构图参数](examples/zixing/film.json)、[手绘片名字形](src/lettering.js)和[时间轴](assets/rhythm.json)都在仓库里。
 
-[![湖南资兴，山脊切到日出，再切到一颗枇杷。20 秒循环预览](docs/preview.webp)](docs/preview.webp)
+## 一句话开拍
 
-**湖南·资兴**　20 秒　·　27 镜　·　25 fps　·　1080p　·　无声预览
+**用 Codex**　把这句发给能访问 GitHub、执行命令和生成图片的 Codex。把「泉州」换成你的主题就可以。
 
-山脊、枇杷、碗沿、荷瓣和拱坝都在同一处隆起。每次硬切换掉地点，留住轮廓。介绍从第一帧起落在弧顶上方，片尾滑回破晓。仓库内含这支样片的 [27 张 AI 画面](examples/zixing/images)、[镜头与提示词](examples/zixing/film.json)、手绘片名字形和渲染代码。动图降低了分辨率和帧率。
+```text
+请用 https://github.com/yijiexie2002/arcfilm 做一支泉州宣传片。沿用资兴样片的构图和节奏，用会话里的生图工具逐镜制作，导出 MP4 和逐镜预览。
+```
 
-## 先看成片
+想经常使用，可以[安装 ArcFilm 技能](docs/agent.md)。此后只需说 `$arcfilm 泉州宣传片`。没有生图工具时，可以先看分镜和节奏。
 
-安装 Node.js 20 或更新版，在仓库根目录运行以下命令。
+**用浏览器**　[在自己的 GitHub 仓库运行](docs/actions.md)，选资兴看完整样片，或填一个新主题看分镜预演。无需在电脑上安装软件，也不用交出密钥。
+
+**用终端**　在想保存作品的目录运行一条命令。需要 Node.js 20+、Git 和中文字体。第一次运行会从 GitHub 和 npm 下载程序及依赖。
 
 ```sh
+npx --yes github:yijiexie2002/arcfilm#v1.0.0 demo
+```
+
+打开 `outputs/zixing/film.mp4`。要先看新主题的节奏，试试下面这句。
+
+```sh
+npx --yes github:yijiexie2002/arcfilm#v1.0.0 "泉州宣传片"
+```
+
+### 给自己的主题生成画面
+
+在环境中配置 `OPENAI_API_KEY` 后，加上 `--ai` 自动规划、生成画面并导出。新项目通常发起一次分镜规划和 27 次图片生成，**会按 API 用量计费**。先加 `--plan` 可以只规划、审稿后再生图。
+
+```sh
+npx --yes github:yijiexie2002/arcfilm#v1.0.0 "做一支泉州宣传片，拍渔港、蟳埔和南音" --ai
+```
+
+| 运行方式 | 你会得到什么 |
+| --- | --- |
+| `demo` | 使用已打包的资兴画面，直接渲染完整无声短片 |
+| `"泉州宣传片"` | 带出处的泉州分镜，以及用抽象图形占位的节奏预演 |
+| `"你的主题宣传片" --plan` | 可自行改写的通用分镜草稿。离线模板不会自动核实陌生地点 |
+| `"你的主题宣传片" --ai` | 联网规划、生成 AI 静帧并合成短片。发布前请核实地名与画面细节 |
+| `doctor` | 检查字体、编码器与内置样片，便于排查环境问题 |
+
+## 把片子改成你想要的样子
+
+在 `projects/` 里打开对应工程的 `film.json`。修改 `caption` 改字，调整 `focus` 移动弧顶，替换 `image` 指向的图片即可换镜头。正式渲染会检查缺图和缺字。重新生图时保留满意的文件，移走要重做的图，程序会跳过已存在的图片。
+
+```sh
+# 改完先看全片 30 个关键画面
+npx --yes github:yijiexie2002/arcfilm#v1.0.0 render projects/泉州-ai --proof
+
+# 用自己有权使用的配乐重新卡点
+npx --yes github:yijiexie2002/arcfilm#v1.0.0 render projects/泉州-ai --music ./track.wav
+```
+
+产物在 `outputs/`，包含视频、第一帧、逐镜预览、分镜稿、SRT 和切点表。默认无声。已有等长 AAC 混音时，用 `--sync fixed --copy-audio` 保持切点并校验音频数据。仓库不附第三方录音和系统字体。
+
+画面由静帧、运镜、光影、遮罩等合成，人物可能保持定格。资兴的舟影和日出按原图单独校准。换主题后先查看预览，再调整真实地貌、字体和局部动效。[查看逐镜示例与全部参数 →](docs/directing.md)
+
+## 本地开发
+
+```sh
+git clone https://github.com/yijiexie2002/arcfilm.git
+cd arcfilm
 npm ci
+npm test
 npm run demo
 ```
 
-打开 `outputs/zixing/film.mp4`。这一步无需 API 密钥。想先看 30 格预览可以运行 `npm run demo -- --proof`。
+Linux 建议安装 `ffmpeg` 和 `fonts-noto-cjk`。详见[环境设置](docs/directing.md#环境设置)。愿意贡献一座城市的专属分镜、动效或工具改进，欢迎看[贡献指南](CONTRIBUTING.md)。
 
-在 macOS 和 Windows 上优先使用现有中文字体。Linux 建议先安装 `fonts-noto-cjk` 和 `ffmpeg`。在常见平台上，npm 会尝试安装备用 FFmpeg。自选字体和编码器见[环境设置](docs/directing.md#环境设置)。
-
-## 换成你的主题
-
-### 在 Codex 里说一句话
-
-用 Codex 打开整个仓库。仓库带有 [AGENTS.md](AGENTS.md) 和 [arcfilm 技能](.agents/skills/arcfilm/SKILL.md)。可以直接说「做一支景德镇的宣传片」，或者明确调用技能。
-
-```text
-$arcfilm 做一支景德镇宣传片。从揉泥、拉坯拍到开窑。每镜都标明工序，最后回到那一团泥。
-```
-
-技能会根据要求查证细节、改写分镜、用会话里的生图工具逐镜制作，查看预览后再出片。完整制作需要会话能生成并保存图片，或使用下面的 API 路径。还没有图片时可以先看分镜预演。
-
-### 在终端里运行
-
-| 想做什么 | 命令 |
-| --- | --- |
-| 看泉州的分镜与节奏，不联网 | `npm run film -- "泉州宣传片"` |
-| 只写分镜，稍后自行配图 | `npm run film -- "做一支茶馆宣传片" --plan` |
-| 自动规划、生图并导出 | `npm run film -- "泉州宣传片" --ai` |
-| 重看已配图的工程 | `npm run film -- render projects/泉州-ai --proof` |
-| 用当地音乐重新剪辑 | `npm run film -- render projects/泉州-ai --music ./track.wav` |
-
-**离线**　资兴有完整底图，泉州有专门编写的 27 镜分镜和选题来源。其他主题先用可改写的通用分镜。缺图时，一句话命令输出带「分镜预演」标记的 `draft.mp4`。正式 `render` 遇到缺图会指出文件名。
-
-**自动制作**　先在终端环境中设置 `OPENAI_API_KEY`。`--ai` 会把主题和请求发给 OpenAI，规划时可搜索公开网页，再按镜头发送生图提示词。新项目通常调用一次规划接口和 27 次图片接口，按实际用量计费。配乐、已有图片和视频留在本机。密钥请勿写入项目或提交到 Git。
-
-想在生图前看一遍成本和选题，可以先只做规划。检查 `projects/泉州-ai/film.json` 里的专名、来源和提示词，再运行第二行。
-
-```sh
-npm run film -- "泉州宣传片" --ai --plan
-npm run film -- generate projects/泉州-ai --ai
-```
-
-同一主体默认沿用已有工程。中断后重新运行会跳过已存在的图片。修改过提示词时，将相应图片移出 `images/` 再补图。另开一版可加 `--project projects/泉州夜景`。模型、计费和恢复策略见[自动制作](docs/directing.md#自动制作)。
-
-## 交付物
-
-在 `outputs/项目名/` 下查看成品。预演会单独使用 `-draft` 目录。项目源文件在 `projects/` 下，默认都不进 Git。
-
-| 文件 | 用途 |
-| --- | --- |
-| `film.mp4` 或 `draft.mp4` | H.264 视频。介绍已烧录到画面 |
-| `first.jpg`、`contact.jpg` | 检查首帧、各镜弧线和片尾 |
-| `storyboard.md` | 阅读分镜、提示词和可用的参考链接 |
-| `captions.srt` | 可编辑的时间字幕，观看成片时无需再加载 |
-| `cuts.tsv` | 原计划帧、实际切点、检测到的起音与毫秒偏差 |
-
-## 配乐与复用范围
-
-仓库没有附带参考片的录音，也不会自动下载音乐。默认输出无声视频。`--music` 接受有权使用的本地音频或含音轨的视频，默认在原切点附近寻找起音。若已有剪好的等长 AAC 音轨，以下命令保留样片的全部切点并逐字节校验音频包数据。
-
-```sh
-npm run demo -- --music ./score.m4a --sync fixed --copy-audio --out outputs/scored
-```
-
-新主题会延用弧线构图、题字位置、剪辑节奏和片尾结构。资兴的日出、舟影等遮罩按原图单独校准。其他主题先自动估计弧顶与字色，再用[逐镜导演指南](docs/directing.md)微调。照片感来自 AI 静帧、运镜和局部动态合成。人物动作可能保持定格，地貌与设施细节应在发布前复核。
-
-## 参与开发
-
-`npm test` 在本地测试计划、排版、音频和真实 MP4 编码，联网接口使用模拟响应。`npm run film -- --help` 查看全部参数。欢迎带着可复现的主题、参数和预览改进工具。
-
-代码及随附示例按 [MIT](LICENSE) 提供，以贡献者有权授予的范围为限。使用系统字体、外部模型、第三方标志及自备音乐时，分别遵守相关条款。第三方录音和系统字体文件未随仓库分发。
+[测试状态](https://github.com/yijiexie2002/arcfilm/actions/workflows/test.yml)　·　[版本发布](https://github.com/yijiexie2002/arcfilm/releases)　·　[反馈问题](https://github.com/yijiexie2002/arcfilm/issues/new/choose)　·　[MIT License](LICENSE)

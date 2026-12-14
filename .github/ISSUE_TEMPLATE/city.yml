@@ -1,0 +1,23 @@
+name: 城市提案 · City storyboard
+description: 说说哪条轮廓能串起你熟悉的城市
+title: "[城市提案] "
+body:
+  - type: input
+    id: subject
+    attributes:
+      label: 城市或地区
+      placeholder: 湖南资兴
+    validations:
+      required: true
+  - type: textarea
+    id: shots
+    attributes:
+      label: 最想放在一起的几个镜头
+      placeholder: 清晨山脊 → 枇杷果肩 → 早餐铺的米粉碗沿
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 可查证的地方资料
+      description: 可以附上公开链接，帮助核实专名与细节。

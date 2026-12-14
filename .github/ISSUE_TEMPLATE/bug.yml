@@ -1,0 +1,25 @@
+name: 运行问题 · Bug report
+description: 说明运行环境、命令和实际结果，帮助复现问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "请移除 API 密钥、用户名、私人目录和未公开的内容。"
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 用什么命令或提示词可以复现？
+      placeholder: "例如 npx --yes github:yijiexie2002/arcfilm#v1.0.0 demo --proof"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期望发生什么？实际发生了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 系统、Node.js 版本和运行方式
+      description: 使用终端时，可以附上已隐去个人路径的 doctor 输出。
