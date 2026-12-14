@@ -35,5 +35,5 @@ jobs:
         run: |
           pkg=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
           cd "$(mktemp -d)"
-          npx --yes "$RUNNER_TEMP/$pkg" demo --width 320 --proof
+          npx --yes "file:$RUNNER_TEMP/$pkg" demo --width 320 --proof
           test -s outputs/zixing/contact.jpg
