@@ -13,7 +13,7 @@ body:
     id: shots
     attributes:
       label: 最想放在一起的几个镜头
-      placeholder: 清晨山脊 → 枇杷果肩 → 早餐铺的米粉碗沿
+      placeholder: 白廊路弯 → 寿佛寺树冠 → 砍肉粉碗沿
     validations:
       required: true
   - type: textarea

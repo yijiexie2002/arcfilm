@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "topic": "资兴",
   "title": "湖南·资兴",
   "brand": "Zixing",
@@ -10,627 +10,689 @@
     432,
     482
   ],
+  "sources": [
+    "https://www.hunantoday.cn/news/xhn/202609/33765760.html",
+    "https://cz.rednet.cn/content/646856/51/14549705.html",
+    "https://cz.rednet.cn/content/2020/05/15/7238935.html",
+    "https://cz.rednet.cn/m/content/646049/56/15910207.html",
+    "https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/hunan/detail/6836.html",
+    "https://www.hunantoday.cn/news/xhn/202509/30530147.html",
+    "https://www.zixingxinwen.cn/content/646855/83/14416228.html",
+    "https://hn.rednet.cn/content/2022/03/16/11015772.html",
+    "https://cz.rednet.cn/content/646040/90/15983029.html",
+    "https://hn.rednet.cn/content/646054/98/16345181.html",
+    "https://www.hunantoday.cn/news/xhn/202601/31337409.html",
+    "https://www.zixingxinwen.cn/content/2020/03/09/6846428.html",
+    "https://cz.rednet.cn/content/646042/56/16167086.html",
+    "https://zrzyt.hunan.gov.cn/xxgk/tzgg/202409/33455766/files/995b2f62810d480baa59f2f575d7c426.pdf#page=21",
+    "https://cz.rednet.cn/content/2019/08/14/5812816.html",
+    "https://hn.rednet.cn/content/646754/62/13210645.html",
+    "https://www.zixingxinwen.cn/content/2022/09/21/11854670.html",
+    "https://cz.rednet.cn/content/2020/06/23/7494416.html",
+    "https://ftz.hunan.gov.cn/hnzm/tscz/202201/t20220125_22470942.html",
+    "https://www.zixingxinwen.cn/content/2020/10/22/8536370.html",
+    "https://hn.rednet.cn/content/2019/11/15/6235263.html",
+    "https://www.hunantoday.cn/news/xhn/202609/33726815.html"
+  ],
   "shots": [
     {
       "frame": 0,
       "caption": "资兴破晓",
-      "image": "images/ridge.jpg",
-      "prompt": "Use case: photorealistic-natural. An exquisitely photographed 16:9 horizontal single frame with a HUGE arcing forest-covered hillside dominating the bottom sixty percent of the frame. Fill ALL of the bottom half of the photo with dark mountain. The SKY occupies only the top 45 percent. Camera pointed a little DOWN to show a very large amount of fine mist curling around a single very dark wooded mountain shoulder. Absolutely centered composition. The precise silhouette shape is crucial for a match-cut: the treetop skyline goes through the MIDPOINT OF THE WHOLE FRAME. It is the top part of a gigantic simple round dome, crest at x50%, y45% of picture height measured from the TOP, full span runs from screen left at y62%, over the center at y45%, then all the way to screen right at y62%. The mountain is quite large. The ONLY thing above it is silent empty sky.\nMagical but ultra realistic dawn in Huilongshan 回龙山, Zixing, southern Hunan, China. Extreme long-lens photograph of the almost black indigo forested mountain face a few minutes before sunrise. The tiniest layer of hot orange pre-dawn light caresses the upper edge of the summit. It is a very thin but vivid ribbon of amber and vermilion glowing behind the finely fuzzy silhouette of tiny trees. No visible sun, completely hidden behind the hill. The upper part of the frame is a beautifully simple, very deep near-black navy blue sky fading to indigo just above the subtle orange rim. Entirely clear sky, zero stars or clouds. Smoky pale strands of vapor curl and drift amongst very dark distant tree crowns well below the skyline in the lower part of frame, giving a real terrestrial sense of scale. An exquisite and intense atmosphere before the light returns. Poetically minimal and abstract, richly textured 35mm live-action film still. No buildings, no nearby trees, no distracting objects or figures, no separate peaks, no other ridge, no astronomical objects, no clouds in the sky, no sun or sun rays, no digitally painted effects, no borders or bars, no words, no logos, no symbols or typography.",
-      "focus": [
-        0.495,
-        0.48
+      "image": "images/01-dawn.jpg",
+      "view": "远景",
+      "identity": "山脚暗林、晨雾中的浮桥和船灯",
+      "edge": "江湾山脊",
+      "motion": "逆光从山后透出，江面细浪横移",
+      "source": "https://www.hunantoday.cn/news/xhn/202609/33765760.html",
+      "prompt": "远景。山脚暗林、晨雾中的浮桥和船灯。以江湾山脊的上轮廓贯穿画幅，弧顶上方留出低反差背景。逆光从山后透出，江面细浪横移。",
+      "curve": [
+        0.5738575982996812,
+        0.11158342189160468,
+        0.10839532412327312,
+        -0.22
       ],
-      "targetY": 0.505,
       "scale": [
-        1.15,
-        1.15
+        1.017,
+        1.054
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "ridge",
+      "pan": 0.003,
       "ink": "light",
-      "shade": 0.33
+      "shade": 0.38,
+      "plate": 1,
+      "sha256": "97e472f3db91996fa132732cd89d381650e7b1b1e138d4665e8e185ec820e620"
     },
     {
       "frame": 32,
       "caption": "回龙山日出",
-      "image": "images/sunrise.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one original wide full-bleed landscape film still, exact 16:9 horizontal panoramic composition. A frame from an exquisitely photographed contemporary Chinese travel film about Zixing, Hunan, China 湖南资兴. Real-world 35mm motion-picture negative aesthetic. Extraordinarily believable live-action photography, natural air and optical perspective, delicate grain, soft highlight rolloff, quiet cinematic colors, elegant restraint. Zero artificial HDR or fantasy. A single uninterrupted photographic frame for a match cut. No labels, no letters or symbols, no captions, no logo, no watermark, no black bars, no frame, no collage. No stylized art and no illustration.\n回龙山云海日出. An extraordinarily long telephoto landscape shot from Huilong Mountain (Huilongshan), southern Hunan, China, at the very first moment of sunrise over a quiet sea of mist. The hero is one LARGE, clean round apricot-orange sun emerging exactly halfway above a silhouetted distant mountain ridge. Carefully frame a symmetrical sunrise with the highest point of the sun’s luminous upward-convex arc centered horizontally at 50% across and 39% down from the top. The sun spans about one fifth of the image width, slightly diffused and warm but with a legible edge. Lower half: a succession of soft continuous blue-indigo forested Nanling mountain ridges compressed by the lens, the nearest ridge deep blue-black, with luminous soft white strata of dawn mist gently nestled in the hollows. The mountains are real softly undulating ridges, not crags, no pointy Guilin karst cones. Vast simple empty sky above, delicate warm cream, pale peach and straw with a faint smoky layer. Meditative stillness, no lens flare or fantasy god rays, no people, structures, boats or birds.",
-      "focus": [
-        0.496,
-        0.319
+      "image": "images/02-wangri.jpg",
+      "view": "远景",
+      "identity": "圆形望日台石栏、磨旧石铺与左侧云海日出",
+      "edge": "望日台石栏",
+      "motion": "低云横过谷地，第一束光越过石栏",
+      "source": "https://cz.rednet.cn/content/646856/51/14549705.html",
+      "prompt": "远景。圆形望日台石栏、磨旧石铺与左侧云海日出。以望日台石栏的上轮廓贯穿画幅，弧顶上方留出低反差背景。低云横过谷地，第一束光越过石栏。",
+      "curve": [
+        0.48990435706695007,
+        0.11052072263549416,
+        0.10945802337938364,
+        0.069
       ],
-      "targetY": 0.484,
       "scale": [
-        1.965,
-        2.06
+        1.029,
+        1.106
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "sunrise",
-      "ink": "dark",
-      "shade": 0
+      "pan": 0.006,
+      "ink": "light",
+      "shade": 0.39,
+      "plate": 2,
+      "sha256": "5f12cbbd9f18931af66d51c4b1f8762d9b1f12917b694dcdd4e39e58ebc8c262"
     },
     {
       "frame": 59,
       "caption": "东江湖枇杷",
-      "image": "images/loquat.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one single 16:9 wide horizontal cinematic still for an original lyrical travel film in Zixing, southern Hunan, China. A Japanese humanist documentary cinematographer’s quiet, observational 35mm color negative film aesthetic, premium naturalistic close-up. Gentle early-morning side light filtered through humid air, warm honey accents and forest-green undertones, restrained saturation, tactile imperfections, soft highlight roll-off with fine silver grain, deep shadows that retain detail. Full bleed, no letterbox. A single scene, no diptych, no words, no writing, no graphics, no logo, no watermark, no illustration, no stylized 3-D gloss.\nExtreme macro at dawn in a lakeside loquat grove. The ONE ripe golden Chinese loquat still hanging from its branch (Eriobotrya japonica) is enormous in frame. The fruit's softly rounded upper contour is the hero: the very top of that curved edge should sit at the exact center of the picture, x 50%, y 50%. The lower half of the fruit extends out beyond the frame bottom, as if a golden hill is just rising over a horizon. Slightly asymmetric, natural oblong shape. The backlit fine velvet down on that ridge is in exquisite focus, a few tiny freckles on the matte apricot-golden skin. Thin short russet stalk attaching slightly off-center to a twig that leads out at the right. Upper half kept almost entirely empty dark forest green, only a suggestion of soft, serrated deep green loquat foliage far out of focus. Raking light from left. 100mm macro lens, very shallow natural depth of field. No other fruits. Avoid the appearance of citrus, a peach, a large brown pit or glossy plastic.",
-      "focus": [
-        0.49,
-        0.458
+      "image": "images/03-tray.jpg",
+      "view": "特写",
+      "identity": "竹篾筐内几颗硕大的橙黄枇杷，果面茸毛和深色星形花萼",
+      "edge": "枇杷筐沿",
+      "motion": "斜光慢慢扫过果肩",
+      "source": "https://cz.rednet.cn/content/2020/05/15/7238935.html",
+      "prompt": "特写。竹篾筐内几颗硕大的橙黄枇杷，果面茸毛和深色星形花萼。以枇杷筐沿的上轮廓贯穿画幅，弧顶上方留出低反差背景。斜光慢慢扫过果肩。",
+      "curve": [
+        0.47927736450584485,
+        0.1275239107332625,
+        0.1339001062699256,
+        0.07
       ],
-      "targetY": 0.505,
       "scale": [
-        1.72,
-        1.79
+        1.001,
+        1.024
       ],
-      "travel": [
-        -0.012,
-        -0.003
-      ],
-      "exposure": 1.0,
-      "effect": "loquat",
+      "pan": -0.003,
       "ink": "light",
-      "shade": 0.08
+      "shade": 0.03,
+      "plate": 3,
+      "sha256": "f891803f2dadeea413c8db86ea77825c232b57a881865ba06a342980559c32cb"
     },
     {
       "frame": 85,
-      "caption": "白廊桃花",
-      "image": "images/blossom.jpg",
-      "prompt": "Use case: photorealistic-natural. Produce a single full-bleed 16:9 landscape film still, a very quiet detail in a travel film set in Zixing in southern Hunan, China. Japanese humanist 35mm documentary photography, exquisite yet completely natural tactile detail, soft morning backlight from the left, fine silver grain, deep film shadows with texture and soft highlight rolloff. Understated natural colors, no exaggerated HDR. A single moment in a real place. No text of any kind, no logos, no signage, no watermark, no letterbox bars, no panels, no collage, no overlays, no typography. Do not show people, hands or faces.\nAn extreme 100mm macro of a single living spring peach blossom (Prunus persica) in Bailang, on the shore of Dongjiang Lake at clear first light. One exquisite detail of a single open pink peach flower fills the LOWER half of the frame, cropping it extensively along the bottom and sides. The rounded top edge of one translucent shell-pink petal should arch softly up to the exact image center, x 50%, y 50%, forming a delicate glowing convex profile against the water. The upper half of the image should be entirely empty, softly defocused, blue-green lake surface with a few natural out-of-focus glints from morning ripples. Delicate pale yellow anthers on a few slender stamen filaments in the lower foreground; some nearly transparent veins, microscopic folds and one or two tiny authentic beads of morning dew on the illuminated petal edge. Quiet observational, real, ephemeral. The entire palette is blush pink against soft cool teal with a few very small touches of pale pollen yellow. No other flower, no distant blossoms, no branch cutting through the frame, no tree, mountains or shoreline, no horizon, no butterfly, no bee.",
-      "focus": [
-        0.491,
-        0.41
+      "caption": "水果班船",
+      "image": "images/04-prow.jpg",
+      "view": "俯拍",
+      "identity": "驳船船头蓝漆剥落，露出木纹和高低不齐的果筐",
+      "edge": "蓝漆船头",
+      "motion": "水流向船后散开，船头溅白沫",
+      "source": "https://cz.rednet.cn/m/content/646049/56/15910207.html",
+      "prompt": "俯拍。驳船船头蓝漆剥落，露出木纹和高低不齐的果筐。以蓝漆船头的上轮廓贯穿画幅，弧顶上方留出低反差背景。水流向船后散开，船头溅白沫。",
+      "curve": [
+        0.48990435706695007,
+        0.4027630180658874,
+        0.41870350690754515,
+        0.237
       ],
-      "targetY": 0.51,
       "scale": [
-        1.406,
-        1.406
+        1.364,
+        1.439
       ],
-      "travel": [
-        0.002,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "blossom",
+      "pan": 0.003,
       "ink": "light",
-      "shade": 0.39
+      "shade": 0.1,
+      "plate": 4,
+      "sha256": "7fd928d6616f92b2eb890ab8e5d2a1198d0c43e3d7d5c7034f6059df2cd18db7"
     },
     {
       "frame": 99,
-      "caption": "荷叶晨露",
-      "image": "images/dew.jpg",
-      "prompt": "Photographed through an extreme macro lens looking across a broad fresh emerald lotus leaf in Liuhuawan, early morning after summer rain. A single large optically convincing rounded transparent dew droplet beading up naturally on the waxy veined undulating leaf, occupying about 37% width, forms a dramatically precise translucent DOME in the center, highest point of its silhouette at 47% image height. A few much smaller droplets nearby, intricate pale vein structure in sharp focus at base, refracted miniature inverted vein pattern inside, delicious specular sunlight on left. Smooth very dark olive to almost black green defocused background in top half. A bit of leaf blade softly out of focus in lower foreground. Strong chiaroscuro and macro lens. Quiet, genuine. Not glass sculpture, not CGI, not a ball, no flowers.",
-      "focus": [
-        0.485,
-        0.389
+      "caption": "白廊桃花",
+      "image": "images/05-curve.jpg",
+      "view": "远景",
+      "identity": "粉色桃林夹着一条弯曲的环湖路，左侧小骑手与投影，远处是湖岛",
+      "edge": "环湖路",
+      "motion": "骑手沿护栏加速，花瓣飘落",
+      "source": "https://zhuanti.mct.gov.cn/xcss2024_shjlzzxc/hunan/detail/6836.html",
+      "prompt": "远景。粉色桃林夹着一条弯曲的环湖路，左侧小骑手与投影，远处是湖岛。以环湖路的上轮廓贯穿画幅，弧顶上方留出低反差背景。骑手沿护栏加速，花瓣飘落。",
+      "curve": [
+        0.5015940488841658,
+        0.16578108395324123,
+        0.16578108395324123,
+        0.033
       ],
-      "targetY": 0.505,
       "scale": [
-        1.49,
-        1.55
+        1.028,
+        1.066
       ],
-      "travel": [
-        0.006,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "dew",
-      "ink": "light",
-      "shade": 0
-    },
-    {
-      "frame": 110,
-      "caption": "新荷透光",
-      "image": "images/leaf.jpg",
-      "prompt": "Use case: photorealistic-natural. Single horizontal 16:9 motion picture still. Fresh text-only creation. Extreme macro profile of the curved upper rim of one translucent new green lotus leaf (Nelumbo nucifera) in southern Hunan, China. The image is very simple, exactly two areas. The entire upper half of frame is even warm milk-white softly luminous sky, almost ivory paper, no clouds or horizon. The lower half is entirely filled by a single newly opened backlit fresh yellow-green lotus leaf extending off the left, right and lower edge. The leaf's gently irregular but clean convex arc crests at exactly the CENTER of the image, like a curved green horizon. It is a smooth broad low arch, not a sharp point. Just a few sharply defined pale straw-colored radial veins fan out toward the center of the frame along the arcing edge. Finer branching plant cells, a light wax bloom and slight natural wrinkles are visible under the light, the leaf tissue as thin and translucent as fine rice paper, with deeper fresh greens below. Lens is tangent to the lip of the leaf, low side profile, organic silhouette in true focus. Elegant minimalist 35 mm documentary cinema, fine film grain, soft retained highlights and natural sun shining through the plant. No flowers, no other leaves, no stem, no water, no droplets, no text, watermark, people, borders, graphic art, collage, logos or green scenery behind.",
-      "focus": [
-        0.5,
-        0.416
-      ],
-      "targetY": 0.507,
-      "scale": [
-        1.303,
-        1.304
-      ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "leaf",
+      "pan": -0.013,
       "ink": "dark",
-      "shade": 0
+      "shade": 0.32,
+      "plate": 5,
+      "sha256": "988692afc2ec1a244d638e5f5637d04747fd2fb686923225ae2805874ca54797",
+      "accent": {
+        "frame": 110,
+        "label": "骑行加速"
+      }
     },
     {
       "frame": 123,
-      "caption": "米粉出锅",
-      "image": "images/kitchen.jpg",
-      "prompt": "Use case: photorealistic-natural. Produce a single full-bleed 16:9 landscape film still, a very quiet detail in a travel film set in Zixing in southern Hunan, China. Japanese humanist 35mm documentary photography, exquisite yet completely natural tactile detail, soft morning backlight from the left, fine silver grain, deep film shadows with texture and soft highlight rolloff. Understated natural colors, no exaggerated HDR. A single moment in a real place. No text of any kind, no logos, no signage, no watermark, no letterbox bars, no panels, no collage, no overlays, no typography. Do not show people, hands or faces.\nExtreme close-up in an old modest rice noodle shop in Zixing, southern Hunan, in the early morning. A single round Chinese wire mesh noodle strainer made of worn stainless steel has just lifted a small serving of tender thin white round rice noodles out of a pot of boiling water. It is held by a long handle that extends entirely out of frame to the right, without a visible hand. The glistening, gently tangled white rice strands form a quiet rounded mound above the rim of the skimmer, with a few stray threads at one side. A handful of authentic bright water droplets fall from the lower part of the wire basket back into the rippled boiling water at bottom edge. Oblique side view in close-up using an 85mm lens, subtle motion, tactile woven metal. Place all of the noodles and skimmer bowl low within the bottom half of the picture, with the summit of the white tangled mound of strands exactly at frame center. Top half is deep charcoal-green out-of-focus kitchen darkness with wisps of steam, calm negative space. Soft side backlight illuminates the fine white strands, individual falling droplets and very light steam. Natural candid image, visually spare. Plain rice noodles and water only. No toppings, no yellow spaghetti, no ramen, no chili, no other ingredients, no porcelain bowl, no other utensils.",
-      "focus": [
-        0.49,
-        0.42
+      "caption": "寿佛寺",
+      "image": "images/06-shoufo.jpg",
+      "view": "远景",
+      "identity": "山林间红柱灰瓦，雾水前景与左下白鹭，屋檐藏在树冠以下",
+      "edge": "周源山树冠",
+      "motion": "雾气平移，白鹭掠水",
+      "source": "https://www.hunantoday.cn/news/xhn/202509/30530147.html",
+      "prompt": "远景。山林间红柱灰瓦，雾水前景与左下白鹭，屋檐藏在树冠以下。以周源山树冠的上轮廓贯穿画幅，弧顶上方留出低反差背景。雾气平移，白鹭掠水。",
+      "curve": [
+        0.3793836344314559,
+        0.16684378320935175,
+        0.17109458023379384,
+        -0.13
       ],
-      "targetY": 0.529,
       "scale": [
-        1.44,
-        1.47
+        1.021,
+        1.038
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "kitchen",
-      "ink": "light",
-      "shade": 0.15
+      "pan": 0.005,
+      "ink": "dark",
+      "shade": 0.11,
+      "plate": 6,
+      "sha256": "08bb4c6b8ef40af94b5ea5a76dcf2d901ae7ace3936c4f9016c532e983b5c648"
     },
     {
       "frame": 137,
       "caption": "资兴砍肉粉",
-      "image": "images/noodles.jpg",
-      "prompt": "Use case: photorealistic-natural. Widescreen 16:9. An exquisite close film photograph of the surface of a steaming full bowl of 湖南郴州资兴砍肉粉 rice noodle soup, tiny vivid chopped green scallions and a generous handful of irregular thin small morsels of freshly cleaver-cut tender poached pork, scattered over strands of translucent white round rice noodles in clear hot pork broth glistening with small golden oil droplets. No minced meat, no beef, no garnish other than scallions, no chilies. Show large detailed appetizing glistening pieces of pale light brown freshly cooked pork in sharp focus towards the middle and white rice noodles clearly visible below. Visually the important feature is a PERFECT elegant upward CONVEX ARC of the circular far rim of the rustic white porcelain bowl with just two very fine cobalt lines. Composition is EXTREME close up with camera looking DOWN at the food about 48 degrees. Bowl is cut off on both sides and bottom, the near rim and sides are fully out of shot. Only a small beautiful arc of the REAR rim visible. Far rim sweeps across the entire frame from left to right with apex at (x50% y45%). The immediately visible space BELOW that curving rim is 90% filled right up to the edge with aromatic noodles topping, there is minimal interior white space, no outside of bowl visible. The upper half is empty deeply blurred cool petrol-grey teal breakfast shop shadows behind a faint wisp of steam. Soft early window side light with specular highlights and natural shadows, human-scale local family kitchen. Warm luminous editorial food photography for a Chinese indie culinary documentary shot on a 65mm close focus lens. Rich controlled filmic natural color, organic texture, nothing arranged or fake, no props, no text, no chopsticks, no person, no hand, no table visible. No CGI.",
-      "focus": [
-        0.479,
-        0.31
+      "image": "images/07-noodles.jpg",
+      "view": "特写",
+      "identity": "青花碗中细白圆米粉、手砍薄肉片、葱花与清汤油星",
+      "edge": "青花碗沿",
+      "motion": "蒸汽从汤面上升后散开",
+      "source": "https://www.zixingxinwen.cn/content/646855/83/14416228.html",
+      "prompt": "特写。青花碗中细白圆米粉、手砍薄肉片、葱花与清汤油星。以青花碗沿的上轮廓贯穿画幅，弧顶上方留出低反差背景。蒸汽从汤面上升后散开。",
+      "curve": [
+        0.310308182784272,
+        0.12964930924548354,
+        0.15621679064824653,
+        0.07
       ],
-      "targetY": 0.506,
       "scale": [
-        1.603,
-        1.636
+        1.29,
+        1.356
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "noodles",
+      "pan": -0.011,
       "ink": "light",
-      "shade": 0.17
+      "shade": 0.08,
+      "plate": 7,
+      "sha256": "e5efbdeea457b580f500a70cae9764bb240f4ac0be509edf6018842c9a0e994d"
     },
     {
       "frame": 153,
-      "caption": "瓷上古村",
-      "image": "images/porcelain.jpg",
-      "prompt": "Use case: photorealistic-natural. Make ONE full bleed 16:9 wide landscape photographic image, an exceptionally refined, quiet documentary macro film still. Rigid graphic composition for a match cut: two large areas of clean color, separated by ONE long smooth convex arc. The upper half of the image MUST be entirely empty negative space. The lower region fills the frame from the bottom up to a very broad, gently rounded edge like a horizon curving down slightly at both sides. The topmost point of the edge is at EXACT image center, x 50%, y 50% measured down from the top. At x 0 and x 100% it intersects the frame edges about TWO THIRDS of the way down. The edge goes out through both left and right image borders. No complete object outline or side edges. No borders, no frames, no graphics, no typography of any kind, no watermark, no logos. Very fine film grain, true photographic optics, lifelike materials.\nObject: The extreme close-up of a prized antique Chinese blue-and-white porcelain plate. Straight-on perpendicular frontal museum photography with the plane of the round plate parallel to the camera, telephoto macro. Only the very top section of the enormous plate is visible in the BOTTOM of frame, cropped at left, right, and bottom. Its very topmost gently convex circular rim is the one long smooth horizon. No table, stand, wall texture or other object. All the space above the plate is smooth, plain matte, softly muted slate cobalt blue. Soft side light grazes the gently lustrous glaze. The plate is warm luminous porcelain white with richly detailed traditional hand-brushed cobalt blue underglaze painting, visibly varied wet and dry blue brushwork, delicate eave lines of an ancient village of small grey-tiled houses in southern Hunan rising behind flowering lotus leaves on a pond, freehand cobalt washes and exquisitely spare white spaces. A slender hand-painted Greek-key meander border follows the rim with elegant narrow blue concentric lines. Very small honest signs of age in the glaze, tiny iron specks, gentle imperfections in the rim, very restrained sheen and natural reflections. Photography of a real collectible plate. The village is painted on the ceramic, strictly below the top edge. No writing or seal. No gilt, no cracks, no illustration of a plate, no CGI.",
-      "focus": [
-        0.496,
-        0.489
+      "caption": "狗脑贡茶",
+      "image": "images/08-rows.jpg",
+      "view": "近景",
+      "identity": "梯田茶垄与新梢，采茶手从右侧伸入",
+      "edge": "茶垄",
+      "motion": "指尖轻提叶梢",
+      "source": "https://hn.rednet.cn/content/2022/03/16/11015772.html",
+      "prompt": "近景。梯田茶垄与新梢，采茶手从右侧伸入。以茶垄的上轮廓贯穿画幅，弧顶上方留出低反差背景。指尖轻提叶梢。",
+      "curve": [
+        0.6110520722635494,
+        0.1126461211477152,
+        0.13496280552603612,
+        -0.05
       ],
-      "targetY": 0.505,
       "scale": [
-        1.24,
-        1.24
+        1.075,
+        1.024
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "porcelain",
+      "pan": 0.011,
       "ink": "light",
-      "shade": 0
+      "shade": 0.09,
+      "plate": 8,
+      "sha256": "7ee560d48bb5e640f7ff5f337357c3c90ddf6b67c00e0e22f9dd0d938d8421d2"
     },
     {
       "frame": 164,
       "caption": "流华湾荷花",
-      "image": "images/lotus.jpg",
-      "prompt": "Use case: photorealistic-natural. Asset: ONE original horizontal 16:9 cinematic film frame filling every pixel, with no borders. Fresh text-only creation. Photoreal documentary cinematography from southern Hunan, China. Restrained color-negative film, gentle warm low-angle side/backlight, fine monochromatic grain, rich tactile detail, retained soft highlights, deep shadows, subtle real imperfections, no orange-teal grading, no illustrative effect, no text, logos, captions or watermarks. One coherent view, no collage or panels.\n\nExtremely intimate side view of a single newly opened Chinese sacred lotus, Nelumbo nucifera, at first light in the summer lotus ponds of Liuhuawan village, Zixing. A modest cupped flower with wide, slightly overlapping, luminous white petals softly blushing pink towards their fine tips, a hint of yellow stamens partly concealed. Frame the bloom from the side and slightly below. Its asymmetric upper rim of curving petals crests just above the exact center of the frame, occupying the lower half of the image, briefly catching light as if a horizon. Two clearly defined natural crystalline dewdrops of slightly different sizes poised on the nearest upward-curving pink petal rim exactly in the plane of focus. They refract the dark green surroundings. Fine petal veins visible in raking sunlight. The upper half is open dark, almost black jade-green bokeh from out-of-focus giant pond leaves. One subject only. 100 mm cine macro at F4, velvety smooth focus falloff. No water splash, no other blooms or buds and no oversaturated vivid magenta.",
-      "focus": [
-        0.489,
-        0.367
+      "image": "images/09-lotus.jpg",
+      "view": "中景",
+      "identity": "左侧粉荷与通透叶脉，远处湘南旧村隔水可见",
+      "edge": "荷叶",
+      "motion": "村屋倒影轻晃",
+      "source": "https://cz.rednet.cn/content/646040/90/15983029.html",
+      "prompt": "中景。左侧粉荷与通透叶脉，远处湘南旧村隔水可见。以荷叶的上轮廓贯穿画幅，弧顶上方留出低反差背景。村屋倒影轻晃。",
+      "curve": [
+        0.5717321997874601,
+        0.12858660998937302,
+        0.14558979808714134,
+        0.05
       ],
-      "targetY": 0.508,
       "scale": [
-        1.396,
-        1.436
+        1.063,
+        1.021
       ],
-      "travel": [
-        -0.006,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "lotus",
+      "pan": 0.008,
       "ink": "light",
-      "shade": 0.14
+      "shade": 0.4,
+      "plate": 9,
+      "sha256": "3ad44f94f992ddbba0a104785f8de12ca83c697d62df6672a69c10e31250f54a"
     },
     {
       "frame": 177,
-      "caption": "竹编船篷",
-      "image": "images/canopy.jpg",
-      "prompt": "Use case: photorealistic-natural. Fresh text-only creation. Single 16:9 horizontal movie still, southerly Hunan, Hazy Xiaodongjiang in Zixing. Straight-down 90-degree overhead intimate close-up from just above an old Chinese wupeng boat (小东江乌篷船) with a curved arched handmade bamboo canopy. The upper half of the image is a clean empty expanse of deep dark jade-teal river water with only a few fine, perfectly realistic shallow ripples. No reflections of buildings. The bottom half of frame is filled edge to edge with a transverse section of the old curved bamboo boat awning, its broad convex end facing up in the image toward the expanse of water. The crest of this arch lies exactly in the center of the frame. Its elegant shallow upward bow imitates a curved horizon. Very close framing with no complete hull or boat visible. Its weathered dark amber-brown narrow bamboo slats are closely woven and laid side by side across the roof, with a sturdier curved bamboo binding strip at the upper edge, intricate authentic bamboo texture, fine splits, tiny droplets, freshly wet surfaces catching slivers of warm gold sunlight from one side. A tiny triangular scrap of vermilion red cloth just peeks at the lower right edge, almost unnoticeable. Bamboo and water are the only materials in the shot apart from this tiny scrap. Gently low key, quiet, contemplative natural color film cinematography, fine film grain, sharp tactile documentary realism and restrained, luminous contrast. No one on board, no visible people or limbs, no architecture, no shoreline, no hats or baskets, no landscape, no umbrella, no text, logos, watermarks, collage, graphic design, letterbox or border.",
-      "focus": [
-        0.5,
-        0.41
+      "caption": "雾漫小东江",
+      "image": "images/10-mist.jpg",
+      "view": "远景",
+      "identity": "深绿山谷间一道受光的金雾，右侧小船与渔人，尚未抛网",
+      "edge": "雾顶",
+      "motion": "晨雾沿江移动",
+      "source": "https://hn.rednet.cn/content/646054/98/16345181.html",
+      "prompt": "远景。深绿山谷间一道受光的金雾，右侧小船与渔人，尚未抛网。以雾顶的上轮廓贯穿画幅，弧顶上方留出低反差背景。晨雾沿江移动。",
+      "curve": [
+        0.463336875664187,
+        0.1275239107332625,
+        0.13283740701381508,
+        -0.075
       ],
-      "targetY": 0.505,
       "scale": [
-        1.254,
-        1.254
+        1.034,
+        1.011
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "canopy",
+      "pan": 0.003,
       "ink": "light",
-      "shade": 0
+      "shade": 0.29,
+      "plate": 10,
+      "sha256": "1b8a066e5622d04a1cd412adf5af246bd54eb42c459cbf89315f610929bbb855"
     },
     {
       "frame": 190,
-      "caption": "小东江撒网",
-      "image": "images/net.jpg",
-      "prompt": "A timeless authentic location still on the mist-covered Little Dongjiang River 小东江, Zixing, Hunan. Clean precise horizontal composition. An elegant wide telephoto view from riverbank just above water. At the lower right third a SINGLE Hunan boatman in muted ochre red smock, dark trousers and straw rain hat stands in a balanced pose on a traditionally tiny, long, narrow dark flat-bottomed Chinese wooden skiff with a curved bamboo shelter at far right. He has just cast ONE translucent amber circular fishing net TOWARD THE LEFT, it billows in a wide delicate convex arc like a dome, the apex of the net exactly at image center and the broad mesh spans from far left to his reaching hand, just above the water. A few real water droplets. Soft copper backlight threads each strand. Water like pale green glass and soft reflections at lower quarter, cool low rolling white fog above the river, only a faint hint of dark green forest in distance. Atmospheric silver-sage negative space. No additional people, no birds, no other boats or buildings, no glowing artificial effects. Tiny human figure in an immense expanse of air.",
-      "focus": [
-        0.49,
-        0.341
+      "caption": "雾漫小东江",
+      "image": "images/10-cast.jpg",
+      "view": "中景",
+      "identity": "同一江段，右边渔人向左撒出金色湿网，绳结和水珠可见",
+      "edge": "网沿",
+      "motion": "网沿舒展，水珠沿抛物线落下",
+      "source": "https://hn.rednet.cn/content/646054/98/16345181.html",
+      "prompt": "中景。同一江段，右边渔人向左撒出金色湿网，绳结和水珠可见。以网沿的上轮廓贯穿画幅，弧顶上方留出低反差背景。网沿舒展，水珠沿抛物线落下。",
+      "curve": [
+        0.461211477151966,
+        0.20297555791710944,
+        0.24442082890541977,
+        0.18
       ],
-      "targetY": 0.524,
       "scale": [
-        1.485,
-        1.49
+        1.004,
+        1.008
       ],
-      "travel": [
-        0.01,
-        0.01
-      ],
-      "exposure": 1.0,
-      "effect": "net",
+      "pan": 0,
       "ink": "light",
-      "shade": 0.29
+      "shade": 0.38,
+      "plate": 11,
+      "sha256": "88eaf4e4310d782563f63b70732ee9c66cf51d5356aa3b83884523ead914c9d7"
     },
     {
       "frame": 207,
-      "caption": "瑶乡斗笠",
-      "image": "images/hat.jpg",
-      "prompt": "Use case: photorealistic-natural. Produce a single full-bleed 16:9 landscape film still, a very quiet detail in a travel film set in Zixing in southern Hunan, China. Japanese humanist 35mm documentary photography, exquisite yet completely natural tactile detail, soft morning backlight from the left, fine silver grain, deep film shadows with texture and soft highlight rolloff. Understated natural colors, no exaggerated HDR. A single moment in a real place. No text of any kind, no logos, no signage, no watermark, no letterbox bars, no panels, no collage, no overlays, no typography. Do not show people, hands or faces.\nExtreme close-up of work in progress in a humble Hunan bamboo weaving workshop. A single traditional broad-brimmed woven bamboo douli rain hat is resting tilted almost on its side on a work table, so that just the curved upper arc of the brim rises up in the LOWER HALF of this image like a golden hill. It is a detail of a slightly domed conical hat, never a basket or a western straw hat. The CAMERA POSITION and CROP are chosen to see the convex edge of the round outer brim in silhouette, with the hat's beautifully woven surface sloping down from that ridge to fill the lower frame and extending below the bottom edge. The very top of that softly rounded arc must be at exact frame center, halfway down the picture and horizontally centered. ABOVE that line, leave nearly half the picture as empty, out-of-focus, dim brown charcoal shadows from the interior of an old wood workshop. Focus closely with a 100 mm macro on delicate thin flat split bamboo crossing in fine regular interwoven diagonals with tiny gaps, subtle variations of warm pale gold and natural fibers, rim bound by narrow strips, two subtly unfinished ends tucked near the left edge. Light shines through a few gaps in the weave, with a warm line of backlight on the silhouette. Expert craftsmanship observed while the artisan is away. No cloth, no chin strap, no decorative motifs, no figure, no tools in front of the subject.",
-      "focus": [
-        0.49,
-        0.46
+      "caption": "大王寨丹霞",
+      "image": "images/11-dawang.jpg",
+      "view": "远景",
+      "identity": "侧光照出红色砂岩风化条纹，山脚仅两簇错落民居，左远右近，树木遮挡不同朝向和高矮的屋顶，中间留林地、果树、土路",
+      "edge": "红岩",
+      "motion": "拉开至山脚，露出分散民居",
+      "source": "https://www.hunantoday.cn/news/xhn/202601/31337409.html",
+      "prompt": "远景。侧光照出红色砂岩风化条纹，山脚仅两簇错落民居，左远右近，树木遮挡不同朝向和高矮的屋顶，中间留林地、果树、土路。以红岩的上轮廓贯穿画幅，弧顶上方留出低反差背景。拉开至山脚，露出分散民居。",
+      "curve": [
+        0.5249734325185972,
+        0.18384697130712008,
+        0.18278427205100956,
+        0
       ],
-      "targetY": 0.502,
       "scale": [
-        1.467,
-        1.476
+        1.152,
+        1.012
       ],
-      "travel": [
-        0.003,
-        0.0
-      ],
-      "exposure": 0.97,
-      "effect": "hat",
-      "ink": "light",
-      "shade": 0
-    },
-    {
-      "frame": 216,
-      "caption": "瑶家银饰",
-      "image": "images/silver.jpg",
-      "prompt": "Use case: photorealistic-natural. ONE wide horizontal full-bleed 16:9 motion-picture frame, exacting match-cut composition. A real tactile analog 35mm negative, extraordinarily fine film texture, understated optical diffusion and atmospheric falloff. A simple graphic division: the very highest edge of the single dark foreground subject is a very broad, smooth, upward convex arc ∩ that spans the entire picture from the left edge to the right edge. Its apex is at EXACTLY the center of the entire frame (halfway down and halfway across). It meets the left and right image borders about 63% down from the top. This is a shallow, nearly horizontal bowed horizon, about ONE EIGHTH of the image height from crown to edges. Only the UPPER edge of this massive shape appears; it fills ALL of the picture below the arc and continues well beyond the bottom and both sides of frame. Keep the upper 50 percent of the composition totally clear of subject, objects or distractions. No borders or bars, no words, lettering, watermarks, calligraphy, logos or graphic overlays. No CG, no digital illustration or poster, no multi-panel or collage.\n湘南瑶族手工錾花银饰细节。A breathtaking ethnographic extreme macro photograph of the upper edge of ONE wide curved plate of traditional hand-hammered Chinese Yao silver neck ornament, filling all of the bottom half in monumental close-up. Photographed front-on, zoomed in so close that only the upper half of the broad embossed crescent bib is visible, like a silver horizon. The silver surface extends unbroken past the lower edge of this photograph, with no underside, no lower rim, no gap, no hole, no clasp, no tips visible. The only contour is that shallow, perfectly centered ∩ arc meeting the midpoint of the frame and stretching from edge to edge. Beautiful fine engraved border in narrow parallel bands following this arch. On the bright, naturally uneven silver surface, small birds and leafy flower and fish motifs in a traditional southern Chinese hand-chased style, delicately incised lines, subtly rubbed repoussé, tiny authentic individual hammer marks, old darkened patina in the recessed lines and occasional hairline scratches. Restrained grazing warm backlight skimmed across tarnished silver creates a brilliant narrow edge glint and cool lustrous highlights. Behind the silver in the upper half is ONLY a rich natural crimson velvet field, smoothly out of focus, burgundy towards the corners, suffused with deep red backlight, quiet velvety texture, no visible folds, objects or bright spots. Tactile archive-quality documentary photography with a true macro lens, very fine focus directly along the curved leading edge and its first band of floral chasing. Almost abstract, cinematic light falling away softly deeper into the foreground. No faceted jewelry, no jewels, no chains, no dangling elements, no gold, no top spikes, no human, no hands, no mannequin, no product pedestal, no catalog glamour, no artificial 3D render.",
-      "focus": [
-        0.485,
-        0.513
-      ],
-      "targetY": 0.505,
-      "scale": [
-        1.12,
-        1.12
-      ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "silver",
-      "ink": "light",
-      "shade": 0
+      "pan": 0.007,
+      "ink": "dark",
+      "shade": 0.12,
+      "plate": 12,
+      "sha256": "684dbf222b357edf626eddc234dd545e74a453bf551f1177a04185528521a34a",
+      "accent": {
+        "frame": 216,
+        "label": "丹霞拉开"
+      }
     },
     {
       "frame": 229,
-      "caption": "瑶家刺绣",
-      "image": "images/stitch.jpg",
-      "prompt": "Use case: photorealistic-natural. Asset: ONE original horizontal 16:9 cinematic film frame filling every pixel, with no borders. Fresh text-only creation. Photoreal documentary cinematography from southern Hunan, China. Restrained color-negative film, gentle warm low-angle side/backlight, fine monochromatic grain, rich tactile detail, retained soft highlights, deep shadows, subtle real imperfections, no orange-teal grading, no illustrative effect, no text, logos, captions or watermarks. One coherent view, no collage or panels.\n\nExtreme professional macro cinematography of authentic Yao counted-thread embroidery (瑶族挑花) from southern Hunan. A small patch of worn dark indigo-dyed homespun cotton with tiny hand-counted cross-stitches in rusty orange-red, red and traces of ivory forming stepped diamond and geometric zig-zag bands. A single crimson-red embroidery thread lifts from one stitch hole, arches freely in a smooth relaxed low, wide inverted U-shaped curve above the fabric and re-enters another stitch to the right, like the outline of a hill. The top of this one unbroken thread arch is positioned exactly at the center of the picture, with negative space above. It is a loose fine twisted strand of realistic embroidery floss, the main hero subject, in delicious precise focus, individual twisted plies and short red filament hairs visible in warm sidelighting. Camera very low, grazing the textile surface, focused along this one loop; keep enough detail to see the fabric's true woven warp and weft, cotton lint, tiny irregularities and intricate stepped stitching. Background softly disappears into velvety dark midnight indigo. Natural restrained red and warm light, no synthetic sheen. 105 mm macro, F5.6, real optical depth. No people, hands, needle, loose tools, letters or extra loops.",
-      "focus": [
-        0.49,
-        0.361
+      "caption": "程子楷书院",
+      "image": "images/12-academy.jpg",
+      "view": "中景",
+      "identity": "旧砖券门内露出木廊与庭院，磨蚀砖缝深浅不齐",
+      "edge": "书院拱门",
+      "motion": "门内日光斜移，微尘飘起",
+      "source": "https://www.zixingxinwen.cn/content/2020/03/09/6846428.html",
+      "prompt": "中景。旧砖券门内露出木廊与庭院，磨蚀砖缝深浅不齐。以书院拱门的上轮廓贯穿画幅，弧顶上方留出低反差背景。门内日光斜移，微尘飘起。",
+      "curve": [
+        0.44208289054197664,
+        0.28480340063761955,
+        0.28480340063761955,
+        0.116
       ],
-      "targetY": 0.513,
       "scale": [
-        1.66,
-        1.68
+        1.146,
+        1.208
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "stitch",
+      "pan": 0,
       "ink": "light",
-      "shade": 0.11
+      "shade": 0.3,
+      "plate": 13,
+      "sha256": "ed780d5346f4108b1864c38a198fda88622913b33c7f0438e4c120b2989e7917"
     },
     {
       "frame": 242,
-      "caption": "瑶族长鼓",
-      "image": "images/lacquer.jpg",
-      "prompt": "Use case: photorealistic-natural. A real material study in cinnabar, lapis and cream. A single cinematic widescreen 16:9 original macro photograph of the curved edge of the drumhead of a traditional Chinese Yao ethnic waist drum (changgu), an artisanal heirloom. Super close cropped graphically from the side — the LARGE, worn warm ivory drum-skin curves VERY gently upward like a hill spanning the entire width of the screen at EXACT HALF FRAME HEIGHT. The thin top hide rim forms one beautiful wide continuous convex arch, highest point in the center (x50%, y50%), sloping down into y63% at both far left and right. The top 48% of frame is a solid clean field of softly lit PALE TURQUOISE BLUE, beautifully clear negative space. Below the arch is a richly worn glossy Chinese lacquer CINNABAR red drum body, only the uppermost section is visible, a natural hide head with an elegant row of aged tiny hammered brass upholstery pins following the curve, and one fine hand-painted gold continuous ornamental band of traditional interlocking coiling curls on that vermilion red wood. Human brush inconsistencies and signs of wear, incredible tactile detail, warm grazing late afternoon light. Museum-grade color accuracy, frontally composed, vivid saturated analog 35mm film patina, aged artifact photography, the composition of an austere brilliant color field. No other objects, no ornate background, no instruments elsewhere, no left and right edge of main object, front is flush with frame, no floor, no person or hands, no tassels and no writing, no text, no logos, no depth-of-field blur on drum, no cutout outlines, no illustration or CGI.",
-      "focus": [
-        0.5,
-        0.443
+      "caption": "瑶族长鼓舞",
+      "image": "images/13-yao.jpg",
+      "view": "近景",
+      "identity": "皮面鼓沿与右上方身着瑶族服饰的舞者，保留完整手臂",
+      "edge": "长鼓",
+      "motion": "舞者顺势压低，光扫过鼓皮",
+      "source": "https://cz.rednet.cn/content/646042/56/16167086.html",
+      "prompt": "近景。皮面鼓沿与右上方身着瑶族服饰的舞者，保留完整手臂。以长鼓的上轮廓贯穿画幅，弧顶上方留出低反差背景。舞者顺势压低，光扫过鼓皮。",
+      "curve": [
+        0.5536663124335813,
+        0.14452709883103082,
+        0.1742826780021254,
+        0
       ],
-      "targetY": 0.505,
       "scale": [
-        1.155,
-        1.155
+        1.009,
+        1.054
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "lacquer",
-      "ink": "dark",
-      "shade": 0
+      "pan": -0.005,
+      "ink": "light",
+      "shade": 0.16,
+      "plate": 14,
+      "sha256": "231366ac17b9154a4394e521c1d6877756f5de3661f0a07f728d31f7d8c5f329"
     },
     {
       "frame": 258,
-      "caption": "兜率灵岩",
-      "image": "images/cave.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one original wide full-bleed landscape film still, exact 16:9 horizontal panoramic composition. A frame from an exquisitely photographed contemporary Chinese travel film about Zixing, Hunan, China 湖南资兴. Real-world 35mm motion-picture negative aesthetic. Extraordinarily believable live-action photography, natural air and optical perspective, delicate grain, soft highlight rolloff, quiet cinematic colors, elegant restraint. Zero artificial HDR or fantasy. A single uninterrupted photographic frame for a match cut. No labels, no letters or symbols, no captions, no logo, no watermark, no black bars, no frame, no collage. No stylized art and no illustration.\n兜率灵岩, the limestone cave on Doushuai Island in Dongjiang Lake, Hunan. A hushed, close, tactile geological detail shot from human eye level inside the cave. A single substantial rounded dome of honey-brown calcite stalagmite rises into the lower center. Its smooth natural upward-convex crown is very gently lobed by slow mineral growth, cresting at the exact center of the composition. The rest of its body continues beyond the bottom edge. The large curved dome spans the middle two thirds of the frame and has exquisite naturally irregular ochre, caramel and warm cream flowstone, mineral striations and delicate fluted ridges cascading downward around its shoulders. A damp water film catches tiny golden highlights on the curved top under a single soft, warm, raking light from frame left. Real nearby wet stone. In the DISTANT background only, a few hanging stalactites and columns are heavily out of focus, almost disappearing into a soft, dark umber, near-black expanse above the dome. The upper center must remain dark and largely empty. Shape and texture in clean focus at the crest with realistic shallow depth of field from a medium telephoto lens. Very restrained natural lighting, dark amber and gold, never multicolor tourism lighting. No daylight openings, no human structures, no people, no food, no glowing magic, no crystals, no pointed stalagmite in front.",
-      "focus": [
-        0.532,
-        0.391
+      "caption": "三都煤矿",
+      "image": "images/14-entry.jpg",
+      "view": "中景",
+      "identity": "三都老矿区的砖砌硐口，暗处铁轨与生锈煤车，历史场景重构",
+      "edge": "矿硐",
+      "motion": "煤车沿轨道向前",
+      "source": "https://zrzyt.hunan.gov.cn/xxgk/tzgg/202409/33455766/files/995b2f62810d480baa59f2f575d7c426.pdf#page=21",
+      "prompt": "中景。三都老矿区的砖砌硐口，暗处铁轨与生锈煤车，历史场景重构。以矿硐的上轮廓贯穿画幅，弧顶上方留出低反差背景。煤车沿轨道向前。",
+      "curve": [
+        0.43251859723698194,
+        0.26461211477151964,
+        0.26461211477151964,
+        0.108
       ],
-      "targetY": 0.505,
       "scale": [
-        1.48,
-        1.5
+        1.074,
+        1.108
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "cave",
+      "pan": 0.004,
       "ink": "light",
-      "shade": 0
+      "shade": 0.63,
+      "plate": 15,
+      "sha256": "77da345d04e856b75cc30e6e1f20a17b27a60c0c194e0f5b09d31edcf8f0af9b"
     },
     {
       "frame": 267,
-      "caption": "东江大坝",
-      "image": "images/dam-arc.jpg",
-      "prompt": "16:9 photoreal aerial view of the monumental Dongjiang arch dam with an emerald lake between forested hills in Hunan. A precisely engineered curving rim of weathered warm gray concrete spans the frame. The crown meets the exact center with a fine uninterrupted railing, the small sandy-gold gantry crane at x=77%. Quiet jade water above the wall for a title. Soft late-afternoon side light, fine grain and authentic engineering detail. No lettering.",
-      "focus": [
-        0.51,
-        0.376
+      "caption": "兜率灵岩",
+      "image": "images/15-karst.jpg",
+      "view": "近景",
+      "identity": "洞中透光的钙质石幔与滴水，深处幽暗",
+      "edge": "钟乳石",
+      "motion": "水滴在重力下加速落下",
+      "source": "https://cz.rednet.cn/content/2019/08/14/5812816.html",
+      "prompt": "近景。洞中透光的钙质石幔与滴水，深处幽暗。以钟乳石的上轮廓贯穿画幅，弧顶上方留出低反差背景。水滴在重力下加速落下。",
+      "curve": [
+        0.5430393198724761,
+        0.12327311370882041,
+        0.14027630180658873,
+        0
       ],
-      "targetY": 0.505,
       "scale": [
-        1.398,
-        1.436
+        1.024,
+        1.082
       ],
-      "travel": [
-        0.002,
-        0.0
-      ],
-      "exposure": 0.96,
-      "effect": "dam-arc",
+      "pan": -0.01,
       "ink": "light",
-      "shade": 0.19
+      "shade": 0.06,
+      "plate": 16,
+      "sha256": "2638d0f0af8dab539bb4175e128945ef959f9020d641d2699567d93570ca5c3c"
     },
     {
       "frame": 285,
-      "caption": "东江湖小岛",
-      "image": "images/islet.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one original wide full-bleed landscape film still, exact 16:9 horizontal panoramic composition. A frame from an exquisitely photographed contemporary Chinese travel film about Zixing, Hunan, China 湖南资兴. Real-world 35mm motion-picture negative aesthetic. Extraordinarily believable live-action photography, natural air and optical perspective, delicate grain, soft highlight rolloff, quiet cinematic colors, elegant restraint. Zero artificial HDR or fantasy. A single uninterrupted photographic frame for a match cut. No labels, no letters or symbols, no captions, no logo, no watermark, no black bars, no frame, no collage. No stylized art and no illustration.\n湖南资兴东江湖，航拍青翠湖岛. Quiet oblique aerial telephoto view of a broadly rounded forested hill island rising from the waters of Dongjiang Lake in southern Hunan, China. Looking down from high above at a shallow diagonal toward the island, close enough to resolve hundreds of individual subtropical tree crowns and their subtle overlapping shadows. The gently convex dome of dense, lush but natural emerald-green summer woodland fills the entire lower half and is cropped by the bottom of the frame. Its crown curves up like ∩ and its topmost point meets the EXACT center of the image, x 50%, y 50%. The irregular fringe of the island falls away at the sides. The entirety of the upper half is open still water, a softly smoky deep jade-green, very subtle silver ripples and shifting mineral tone, as clear and richly textured as dark green nephrite. One extremely tiny distant white motorboat in the upper-right quadrant trails a single delicate, long tapering white wake across the otherwise empty water. Soft long side light reveals the texture of the forest. Immaculate composition with a very simple silhouette. No horizon, no sky, no mainland, no other islands, no houses, no road, no sand beach, no tropical resort or palm trees, no pointy rock formations, no graphic treatments.",
-      "focus": [
-        0.5,
-        0.41
+      "caption": "东江大坝",
+      "image": "images/16-dam.jpg",
+      "view": "远景",
+      "identity": "混凝土拱坝，身后墨绿水库，设备分布在两边",
+      "edge": "坝顶",
+      "motion": "微光沿坝顶移动",
+      "source": "https://hn.rednet.cn/content/646754/62/13210645.html",
+      "prompt": "远景。混凝土拱坝，身后墨绿水库，设备分布在两边。以坝顶的上轮廓贯穿画幅，弧顶上方留出低反差背景。微光沿坝顶移动。",
+      "curve": [
+        0.383634431455898,
+        0.16790648246546228,
+        0.16790648246546228,
+        0.105
       ],
-      "targetY": 0.505,
       "scale": [
-        1.58,
-        1.53
+        1.129,
+        1.08
       ],
-      "travel": [
-        0.005,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "islet",
+      "pan": 0,
       "ink": "light",
-      "shade": 0.18
+      "shade": 0.19,
+      "plate": 17,
+      "sha256": "d1521748fb4d75dc94a619218e8d21940dce5c563c003d900f266e7e293faaca"
     },
     {
       "frame": 297,
       "caption": "清江蜜橘",
-      "image": "images/citrus.jpg",
-      "prompt": "Ultra macro photograph of just one vivid, natural ripe Qingjiang mandarin in an old grove in Hunan, filling the BOTTOM of the 16:9 frame edge to edge, so close that only THE TOP CURVATURE SECTION of the mandarin appears, like an amber planet rising beyond a horizon. The topmost point of the enormous convex orange arc MUST BE AT EXACT CENTER OF THE IMAGE, 52 percent down from the top. Show the textured peel itself with deep pits, irregular pores and glistening tiny oil glands, barely visible blemishes caught in grazing warm sidelight. No stalk or leaves on the orange, no other fruit. Entire TOP half is clean out of focus very dark bottle green from orchard shadows almost black, lots of breathing space. A sensual still-life study in orange and deep black-green with microtexture, vintage optics.",
-      "focus": [
-        0.5,
-        0.526
+      "image": "images/17-mandarin.jpg",
+      "view": "微距",
+      "identity": "剥开橘皮后带白色橘络的饱满果瓣",
+      "edge": "蜜橘",
+      "motion": "侧光擦过橘络",
+      "source": "https://www.zixingxinwen.cn/content/2022/09/21/11854670.html",
+      "prompt": "微距。剥开橘皮后带白色橘络的饱满果瓣。以蜜橘的上轮廓贯穿画幅，弧顶上方留出低反差背景。侧光擦过橘络。",
+      "curve": [
+        0.4909670563230606,
+        0.21360255047821466,
+        0.21679064824654623,
+        -0.094
       ],
-      "targetY": 0.505,
       "scale": [
-        1.21,
-        1.236
+        1.101,
+        1.15
       ],
-      "travel": [
-        0.003,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "citrus",
+      "pan": -0.006,
       "ink": "light",
-      "shade": 0
+      "shade": 0.14,
+      "plate": 18,
+      "sha256": "e5aaff4ea5bc47ab92505a6e287f2fddbeca10a486d1cc48aa3e437f81cb97d8"
     },
     {
       "frame": 315,
-      "caption": "蜜橘初剥",
-      "image": "images/tangerine.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one single 16:9 wide horizontal cinematic still for an original lyrical travel film in Zixing, southern Hunan, China. A Japanese humanist documentary cinematographer’s quiet, observational 35mm color negative film aesthetic, premium naturalistic close-up. Gentle early-morning side light filtered through humid air, warm honey accents and forest-green undertones, restrained saturation, tactile imperfections, soft highlight roll-off with fine silver grain, deep shadows that retain detail. Full bleed, no letterbox. A single scene, no diptych, no words, no writing, no graphics, no logo, no watermark, no illustration, no stylized 3-D gloss.\nClose observational macro. In a real Qingjiang orchard, an adult Chinese grower's open palm holds one small local mandarin orange that has been peeled HALFWAY. Its lower hemisphere is still in the thin, warmly orange, delicately dimpled rind. An irregular loose flap folds down. Its upper hemisphere has been freshly peeled to reveal distinct still-attached glistening tangerine segments under fine frayed threads of white pith. Tactile, fine citrus oil pores. Crescent side light from the left. Softly weathered natural human hand, correct anatomy, fingers relaxed, seen from very close at palm level. No face or other person or other fruit, no knife. The topmost curved edge of the fruit is at x 50% and y 40%, a little above the frame center, with supporting hand crossing the lower edge of frame, and quiet empty deep green out-of-focus orchard filling the upper area. Intimate 80mm lens, delicate depth of field. Unposed moment of sharing. Avoid a half-sliced orange or thick grapefruit peel.",
-      "focus": [
-        0.493,
-        0.21
+      "caption": "滁口夏橙",
+      "image": "images/18-cross.jpg",
+      "view": "微距",
+      "identity": "橙子横切面的放射状汁胞与薄皮，朱红底",
+      "edge": "夏橙",
+      "motion": "逆光渐透果肉",
+      "source": "https://cz.rednet.cn/m/content/646049/56/15910207.html",
+      "prompt": "微距。橙子横切面的放射状汁胞与薄皮，朱红底。以夏橙的上轮廓贯穿画幅，弧顶上方留出低反差背景。逆光渐透果肉。",
+      "curve": [
+        0.4070138150903294,
+        0.26461211477151964,
+        0.2624867162592986,
+        0.115
       ],
-      "targetY": 0.518,
       "scale": [
-        2.423,
-        2.44
+        1.209,
+        1.14
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 0.97,
-      "effect": "tangerine",
-      "ink": "light",
-      "shade": 0.2
+      "pan": 0.004,
+      "ink": "dark",
+      "shade": 0.14,
+      "plate": 19,
+      "sha256": "d9884739ae60db01ace2b85820e49a505bd741b7dfaf48f201dedf1187b54857"
     },
     {
       "frame": 327,
-      "caption": "橘瓣透光",
-      "image": "images/slice.jpg",
-      "prompt": "A single wide-screen 16:9 full-bleed film still. Real macro studio color photograph. A paper-thin cross-section slice of Qingjiang tangerine against LIGHT LUMINOUS PINK CORAL. Large curved edge of a slice of orange entering from the bottom. Its superior circular edge extends all the way to the left and right margins of the frame. It is at its highest at 50% horizontally and 50% vertically. Curve is gentle and very wide, dipping to 64% frame height at each edge. The bottom half of the frame is filled with exquisite, juicy, glowing orange radial citrus vesicles, a thin glowing line of ivory spongy inner rind and very narrow orange peel and hair fine membranes gently fanning outward from somewhere below frame, detailed translucent texture lit by light passing through it into the lens. No central core of the fruit visible. The top 49% of the frame is absolutely empty solid delicate vibrant candy-pink with fine grain. Flatly straight-on, no object or text above the edge in the top half. A striking clean study in warm backlighting, an in-camera optical macro with a little halation on highlights and a slightly irregular edge, front-lit negative fill. Slight analogue grain, graphic yet utterly real, small natural imperfections, no illustrations, no drops, leaves, flowers, decorative elements, words, symbols, border, no CGI.",
-      "focus": [
-        0.481,
-        0.461
+      "caption": "东江漂流",
+      "image": "images/19-rapids.jpg",
+      "view": "主观",
+      "identity": "前景湿亮的橙色充气艇头，峡谷白浪和远处另一艘艇",
+      "edge": "漂流艇",
+      "motion": "艇头迎浪，水滴向外飞溅",
+      "source": "https://cz.rednet.cn/content/2020/06/23/7494416.html",
+      "prompt": "主观。前景湿亮的橙色充气艇头，峡谷白浪和远处另一艘艇。以漂流艇的上轮廓贯穿画幅，弧顶上方留出低反差背景。艇头迎浪，水滴向外飞溅。",
+      "curve": [
+        0.47927736450584485,
+        0.1594048884165781,
+        0.18597236981934112,
+        0
       ],
-      "targetY": 0.505,
       "scale": [
-        1.17,
-        1.17
+        1.062,
+        1.012
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "slice",
-      "ink": "dark",
-      "shade": 0
+      "pan": 0,
+      "ink": "light",
+      "shade": 0.48,
+      "plate": 20,
+      "sha256": "bacb07fe34450d7e9831a0aff5f2f9b39e28d4c29e91d8f935a60cf58609f8a3"
     },
     {
       "frame": 339,
-      "caption": "黄草镇归舟",
-      "image": "images/sunset.jpg",
-      "prompt": "Use case: photorealistic-natural.\nAsset type: one single cinematic still, LANDSCAPE 16:9 full bleed, no borders, no words, for a high-end Chinese tourism film. \nPhotograph a breathtakingly quiet fleeting moment of real evening on Dongjiang Lake off Huangcao, Zixing, Hunan, southern China. The composition is about round shapes. A very low, richly glowing apricot orange SUN, far across the water, is sinking halfway BEHIND a softly curved far mountain ridgeline. The exposed upper half-disc of this sun (centre x 50%, TOP edge at 46% frame height, the sun disc about 17% of frame width, a refined telephoto optical effect) evokes a peeled mandarin. Cutout silhouettes of three successive low, tree-covered, rounded overlapping Hunan hills, receding into smoky peach haze. Their outlines are detailed with tiny irregular treetops. A luminous ribbon of rippled, burnished copper and amber reflections flows down the centre of the lake towards the lens. In the lower right third, profile of a single SMALL slender traditional Chinese wooden fishing skiff with a curved bamboo awning, gliding to the left, a very delicate pale wake behind this boat, completely believable scale and reflection. Absolutely no human subjects. Water starts around 60 percent of image height. Sky in the upper 42% should be an almost empty smoky warm peach to muted rose gradient with almost imperceptible layer of thin mist, with very clear space for titles to be typeset later. Deep brown and ink-blue silhouettes stand out against subdued burnt gold, echoing traditional ink landscapes. Sensitive natural exposure, intensely poetic but entirely photographic. Documentary cinema, extreme telephoto lens compression, delicate texture in the shadows and slight 35mm film grain, restrained light, ripples sparkle like a broken path to the sun. Calm, spare and asymmetrically balanced. No foreground vegetation, clouds, big birds, structures, buildings, pointy peaks, mountains like karst towers, people, baskets, citrus fruit, typography, calligraphy, seals, logo, words, watermarks, lens flare, CGI, illustration, HDR, fantasy effects, extra suns or enormous boat.",
-      "focus": [
-        0.495,
-        0.406
+      "caption": "猴古山瀑布",
+      "image": "images/20-hougu.jpg",
+      "view": "低机位",
+      "identity": "林间右侧白瀑落入翠绿潭水，贴水面看一线涌浪",
+      "edge": "水面",
+      "motion": "水帘向下倾泻，潭水起伏",
+      "source": "https://ftz.hunan.gov.cn/hnzm/tscz/202201/t20220125_22470942.html",
+      "prompt": "低机位。林间右侧白瀑落入翠绿潭水，贴水面看一线涌浪。以水面的上轮廓贯穿画幅，弧顶上方留出低反差背景。水帘向下倾泻，潭水起伏。",
+      "curve": [
+        0.6269925611052072,
+        0.10095642933049948,
+        0.12114771519659936,
+        0.034
       ],
-      "targetY": 0.503,
       "scale": [
-        1.255,
-        1.248
+        1.059,
+        1.137
       ],
-      "travel": [
-        0.003,
-        0.001
-      ],
-      "exposure": 1.0,
-      "effect": "sunset",
+      "pan": -0.009,
       "ink": "light",
-      "shade": 0.32
+      "shade": 0.24,
+      "plate": 21,
+      "sha256": "55aac90077638ccd2c34e518effe921d5d902ca4bb4676804e9750090efd1727"
     },
     {
       "frame": 349,
-      "caption": "东江鱼",
-      "image": "images/fish.jpg",
-      "prompt": "Use case: photorealistic-natural. Make ONE full bleed 16:9 wide landscape photographic image, an exceptionally refined, quiet documentary macro film still. Rigid graphic composition for a match cut: two large areas of clean color, separated by ONE long smooth convex arc. The upper half of the image MUST be entirely empty negative space. The lower region fills the frame from the bottom up to a very broad, gently rounded edge like a horizon curving down slightly at both sides. The topmost point of the edge is at EXACT image center, x 50%, y 50% measured down from the top. At x 0 and x 100% it intersects the frame edges about TWO THIRDS of the way down. The edge goes out through both left and right image borders. No complete object outline or side edges. No borders, no frames, no graphics, no typography of any kind, no watermark, no logos. Very fine film grain, true photographic optics, lifelike materials.\nSubject: Extreme underwater wildlife macro of the softly arching BACK OF A LIVING silvery freshwater fish moving horizontally just beneath the surface of Dongjiang Lake, Hunan. The fish is so close that ONLY a continuous gently curved section of the upper flank is visible in the lower half. Its bare curved back is the sole edge. Head, eye, gills, tail and ALL FINS are completely OUTSIDE the frame. No dorsal fin or other protrusions at all. The entire area above this arc is serene, perfectly smooth, clear, empty deep blue-green / teal water, no surface, ripples, rays, debris, plants, light spots, or other creatures. Subtle natural side backlight passing through water. Hyperreal fine detail in rows of gently overlapping very thin translucent pearlescent scales, several dozen delicate irregular scales across the width of the image; predominantly platinum silver with restrained blush pink, pale gold and soft jade reflections catching a few edges. Real fish skin with subtle asymmetric markings, tiny natural variations, realistic microridges, just two or three minuscule bubbles resting on the scales. Razor sharp just below the arc with graceful fall-off. A naturalistic high-end documentary photograph, restrained tonal range. Avoid fantasy, rainbow color, illustration, metallic armor, glitter, CGI, plastic, artificial embossed patterns.",
-      "focus": [
-        0.497,
-        0.506
+      "caption": "七里米粉鹅",
+      "image": "images/21-goose.jpg",
+      "view": "特写",
+      "identity": "粗陶盘中鹅肉裹着粗米粒和葱末，蒸笼虚化",
+      "edge": "陶盘",
+      "motion": "热气缓缓上升",
+      "source": "https://www.zixingxinwen.cn/content/2020/10/22/8536370.html",
+      "prompt": "特写。粗陶盘中鹅肉裹着粗米粒和葱末，蒸笼虚化。以陶盘的上轮廓贯穿画幅，弧顶上方留出低反差背景。热气缓缓上升。",
+      "curve": [
+        0.48884165781083955,
+        0.11902231668437832,
+        0.11902231668437832,
+        0
       ],
-      "targetY": 0.505,
       "scale": [
-        1.168,
-        1.168
+        1.079,
+        1.021
       ],
-      "travel": [
-        -0.021,
-        0.001
-      ],
-      "exposure": 1.0,
-      "effect": "fish",
+      "pan": 0.012,
       "ink": "light",
-      "shade": 0.03
+      "shade": 0.15,
+      "plate": 22,
+      "sha256": "281f2a5fcc7fcfb6632ab2630faf76d0ffcc992aae6c3eb5e3bc928c66adfca5"
     },
     {
       "frame": 361,
-      "caption": "扇上东江",
-      "image": "images/fan.jpg",
-      "prompt": "Use case: photorealistic-natural, 16:9 cinematic full frame ultra detailed.\nSingle straight-on, flat, high resolution fine art MUSEUM photograph of an original traditional round Chinese painted silk hand fan, showing JUST the huge very top arc of the circular fan against a rich, flat, bright marigold yolk-yellow lacquered background. The silk forms a gently curved convex horizon spanning the entire width, top of arc exactly in the center, crest at x=50% y=50% halfway down the picture, running down to 63% of picture height at the left and right margins.  ABSOLUTE top half is empty pure, vibrant yellow, with slight natural painterly surface flecks. Entire panel below the curve filled edge-to-edge by a startlingly beautiful and sophisticated ancient tiny blue-and-green Chinese landscape painting on pale gold silk textile: the atmospheric overlapping rounded verdant hills and islands of Dongjiang Lake in southern Hunan, a broad lake of tiny rhythmic horizontal ink water lines with a tiny single dark wooden covered boat on the water, exquisite fine black ink pine trees on a nearby rocky bank at far right. Smoky invisible contour, delicate azurite and malachite mineral pigments, flecks of antique gold leaf, inspired by Song gongbi brushwork on antique silk. A fine double thread edge in bronze and dark umber, catching the light. Flatly lit, subtle imperfections, microscopic woven silk texture. Exquisite restrained fine-art photobook quality. Inspired visual pairing of vivid yellow above / deep blue green with strokes of gold below. The object is cropped so sides and bottom outside frame, no handle, no pleats, no extra items, no marks, no fan sticks, no circle floating, NO TEXT or seals, no shadows or harsh lighting, no vignette, no CGI, no humans.",
-      "focus": [
-        0.49,
-        0.411
+      "caption": "东江鱼",
+      "image": "images/22-fish.jpg",
+      "view": "俯拍",
+      "identity": "岸边竹筛摊开小鱼，银色鱼皮与斜向竹纹",
+      "edge": "竹筛",
+      "motion": "水面反光掠过鱼身",
+      "source": "https://hn.rednet.cn/content/2019/11/15/6235263.html",
+      "prompt": "俯拍。岸边竹筛摊开小鱼，银色鱼皮与斜向竹纹。以竹筛的上轮廓贯穿画幅，弧顶上方留出低反差背景。水面反光掠过鱼身。",
+      "curve": [
+        0.49415515409139216,
+        0.12858660998937302,
+        0.11370882040382571,
+        0.03
       ],
-      "targetY": 0.506,
       "scale": [
-        1.24,
-        1.24
+        1.028,
+        1.092
       ],
-      "travel": [
-        0.0,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "fan",
-      "ink": "dark",
-      "shade": 0
+      "pan": -0.012,
+      "ink": "light",
+      "shade": 0.13,
+      "plate": 23,
+      "sha256": "eaa51ef6d1e99e02d62adace50408d938ff2d5ab41c686cf35fff0fa4d6f64de"
     },
     {
       "frame": 373,
-      "caption": "雾漫小东江",
-      "image": "images/boat.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one original wide full-bleed landscape film still, exact 16:9 horizontal panoramic composition. A frame from an exquisitely photographed contemporary Chinese travel film about Zixing, Hunan, China 湖南资兴. Real-world 35mm motion-picture negative aesthetic. Extraordinarily believable live-action photography, natural air and optical perspective, delicate grain, soft highlight rolloff, quiet cinematic colors, elegant restraint. Zero artificial HDR or fantasy. A single uninterrupted photographic frame for a match cut. No labels, no letters or symbols, no captions, no logo, no watermark, no black bars, no frame, no collage. No stylized art and no illustration.\n雾漫小东江，一叶乌篷船. Exquisitely minimal, genuinely photographic early morning on the mist-covered Xiaodongjiang River in Zixing, southern Hunan. A level long-telephoto view from the bank across utterly calm pale blue-gray jade water. One slender narrow traditional dark Chinese wooden skiff with a rounded woven bamboo barrel canopy 乌篷船, seen in clear side profile. The perfectly legible arched curve of the bamboo canopy is precisely centered horizontally and sits low, with its crown at about 67% of the height. The entire slim hull spans only ONE THIRD OF THE IMAGE WIDTH. The boat and its unbroken reflection fill just the lowest third of the shot, with room below. One very small lone boatman at the stern to the right of the canopy, his back toward camera, wearing a weathered muted ochre-red jacket, dark trousers and a simple traditional conical straw hat. A long wooden oar slightly dips, its tip tracing delicate circular ripples into the silver water. Behind the fragile boat an enormous quiet bank of almost white luminous fog fills the middle and upper picture. At the high far edges only a barely visible wooded Hunan mountainside silhouette fades into a veil of mist. A tiny touch of dawn warmth skims the boat. Reserve the absolute center of the image as empty diffuse pearl-white mist. The mercurial, understated atmosphere of monochrome ink-wash landscape expressed entirely in real photography. Layered air and crisp silhouettes with fine damp wood and cane detail where appropriate. No nets, no additional boats, no birds, no pointy karst peaks, no houses, no flags, no sun disk, no writing of any kind, no painted texture or brushwork.",
-      "focus": [
-        0.484,
-        0.68
+      "caption": "东江之眼",
+      "image": "images/23-rim.jpg",
+      "view": "近景",
+      "identity": "从下看夜色里的摩天轮上缘与暖灯座舱，不切断吊杆",
+      "edge": "座舱",
+      "motion": "座舱沿轮缘略移",
+      "source": "https://www.hunantoday.cn/news/xhn/202609/33726815.html",
+      "prompt": "近景。从下看夜色里的摩天轮上缘与暖灯座舱，不切断吊杆。以座舱的上轮廓贯穿画幅，弧顶上方留出低反差背景。座舱沿轮缘略移。",
+      "curve": [
+        0.4314558979808714,
+        0.23379383634431455,
+        0.23379383634431455,
+        0.08
       ],
-      "targetY": 0.532,
       "scale": [
-        1.605,
-        1.624
+        1.21,
+        1.115
       ],
-      "travel": [
-        0.003,
-        0.0
-      ],
-      "exposure": 1.0,
-      "effect": "boat",
-      "ink": "dark",
-      "shade": 0
+      "pan": 0.015,
+      "ink": "light",
+      "shade": 0.04,
+      "plate": 24,
+      "sha256": "d491ae5feaf645de22f3b4c15663a5607b7c400e89729a454cf090f4db7e04ec"
     },
     {
       "frame": 387,
-      "caption": "东江湖暮色",
-      "image": "images/lake.jpg",
-      "prompt": "Use case: photorealistic-natural. Create one original wide full-bleed landscape film still, exact 16:9 horizontal panoramic composition. A frame from an exquisitely photographed contemporary Chinese travel film about Zixing, Hunan, China 湖南资兴. Real-world 35mm motion-picture negative aesthetic. Extraordinarily believable live-action photography, natural air and optical perspective, delicate grain, soft highlight rolloff, quiet cinematic colors, elegant restraint. Zero artificial HDR or fantasy. A single uninterrupted photographic frame for a match cut. No labels, no letters or symbols, no captions, no logo, no watermark, no black bars, no frame, no collage. No stylized art and no illustration.\n东江湖暮色. Vast, secluded Dongjiang Lake at blue hour in Zixing, southern Hunan, China. A quiet, minimal, expansive panoramic view from a slightly elevated lakeside viewpoint, with a long lens. Intimate evening light just after sunset. Layers of gently undulating low forested mountain ridges run horizontally in the far upper third, fading into blue-gray atmospheric haze, quiet muted blue sky. Cool ink-teal and deep twilight-blue mirror-smooth lake runs across most of the image. ONE low, long, completely tree-covered island with a graceful upward-convex silhouette, a soft rounded crown and a fine, dark reflection. Center the little island horizontally in the lower third at about 70 percent down the frame, extending about a third of the width. Preserve a wide and unbroken horizontal field of plain, luminous blue water across the exact center ABOVE the island, with plenty of negative space for future titles. Off in the distance at the right a single very tiny wooden boat drifts, a subtle trace of a wake. Airy gradations and delicate natural light on water, falling into cool soft shadows at bottom. No pointy Guilin karst towers, no mountains rising vertically out of water, no pine forests, no pagodas, no structures, no sun or moon or stars, no title or typography.",
-      "focus": [
-        0.499,
-        0.7
+      "caption": "东江之眼",
+      "image": "images/23-bay.jpg",
+      "view": "远景",
+      "identity": "湖湾夜色山脊下整座亮灯的摩天轮与岸边倒影",
+      "edge": "夜色山脊",
+      "motion": "轮缘缓转，灯影碎入水中",
+      "source": "https://www.hunantoday.cn/news/xhn/202609/33726815.html",
+      "prompt": "远景。湖湾夜色山脊下整座亮灯的摩天轮与岸边倒影。以夜色山脊的上轮廓贯穿画幅，弧顶上方留出低反差背景。轮缘缓转，灯影碎入水中。",
+      "curve": [
+        0.5642933049946866,
+        0.11902231668437832,
+        0.12008501594048884,
+        0
       ],
-      "targetY": 0.505,
       "scale": [
-        1.67,
-        1.67
+        1.081,
+        1.032
       ],
-      "travel": [
-        0.002,
-        0.0
-      ],
-      "exposure": 0.9,
-      "effect": "lake",
+      "pan": 0,
       "ink": "light",
-      "shade": 0.21
+      "shade": 0.16,
+      "plate": 25,
+      "sha256": "e16c21b0c8240f0ca2691cbb7dc073f024cced035144915c4ad39e26bfe11218"
     }
-  ]
+  ],
+  "style": "单张 16:9 横幅电影静帧，写实纪实摄影，自然侧逆光、高光渐变和真实磨损。远近错落，有遮挡和空隙，避免等距排屋、过饱和、强 HDR 和塑料感。保持人物解剖、地平线与建筑透视自然。\n以实物的实体边缘承接一道浅拱 ∩。中心高点在画幅高度 50.5%，两端约 65.5%。禁止画线、鱼眼、拼图、文字、招牌、水印。横向 29%–71%、纵向 35%–48% 留低对比空白，人物、树枝、车辆在侧面，全程避让。不要出现公众人物或知名虚构角色。"
 }

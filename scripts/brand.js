@@ -84,7 +84,7 @@ for (let i = 0; i < pixels.data.length; i += 4) {
 c.putImageData(pixels, 0, 0)
 label(c, 'ArcFilm', 71, 308, 158, latin)
 label(c, '一句话，做一支宣传片。', 85, 387, 40, han)
-label(c, '27 SHOTS     /     20 SECONDS     /     1 LOOP', 88, 128, 19, 'monospace', ember)
+label(c, '25 IMAGES     /     20 SECONDS     /     1 LOOP', 88, 128, 19, 'monospace', ember)
 const cuts = [...rhythm.frames, ...rhythm.end, rhythm.totalFrames]
 for (let i = 0; i < cuts.length - 1; i++) {
   c.fillStyle = i < 27 ? '#ecdccf9c' : ember

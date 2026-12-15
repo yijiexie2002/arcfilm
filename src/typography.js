@@ -75,8 +75,21 @@ function checkText(film, faces) {
     [film.brand, /\p{Script=Han}/u.test(film.brand) ? faces.han : faces.latin],
   ]) {
     ctx.font = '118px ' + family
+    // A missing-glyph box has real metrics. Compare its raster, not just advance width.
+    const raster = (ch) => {
+      ctx.clearRect(0, 0, 160, 160)
+      ctx.fillText(ch, 12, 120)
+      return Buffer.from(ctx.getImageData(0, 0, 160, 160).data)
+    }
+    const tofu = raster(String.fromCodePoint(0x10ffff))
     for (const ch of new Set(text)) {
-      if (ch.trim() && !ctx.measureText(ch).actualBoundingBoxRight) missing.add(ch)
+      if (
+        ch.trim() &&
+        (!ctx.measureText(ch).actualBoundingBoxRight ||
+          /[\p{Cn}\p{Cs}]/u.test(ch) ||
+          raster(ch).equals(tofu))
+      )
+        missing.add(ch)
     }
   }
   if (missing.size)

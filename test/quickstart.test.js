@@ -63,7 +63,7 @@ test('a sentence creates a reusable offline project and draft in the caller dire
   const film = JSON.parse(fs.readFileSync(project, 'utf8'))
   assert.equal(film.origin, 'offline')
   assert.equal(film.topic, '泉州')
-  assert.equal(film.shots.length, 27)
+  assert.equal(film.shots.length, 25)
   assert.ok(fs.statSync(path.join(cwd, 'outputs', '泉州-draft', 'contact.jpg')).size > 0)
 })
 

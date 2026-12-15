@@ -31,9 +31,18 @@ jobs:
           test "$frames" = 500
           test -s outputs/zixing/contact.jpg
           test -s outputs/zixing/captions.srt
+          test -s outputs/zixing/guide.jpg
+          test -s outputs/zixing/review.html
+          test -z "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 outputs/zixing/film.mp4)"
+          node -e "const q=require('./outputs/zixing/quality.json'); if(q.captionFrames!==500||q.groups!==23||q.shots!==25||q.beats!==27||q.draft)process.exit(1)"
       - name: Check the CLI package outside the repository
         run: |
           pkg=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
           cd "$(mktemp -d)"
           npx --yes "file:$RUNNER_TEMP/$pkg" demo --width 320 --proof
           test -s outputs/zixing/contact.jpg
+          npx --yes "file:$RUNNER_TEMP/$pkg" '泉州宣传片' --width 320
+          test -s outputs/泉州-draft/draft.mp4
+          test ! -e outputs/泉州-draft/film.mp4
+          test -s outputs/泉州-draft/guide.jpg
+          test "$(grep -c -- '-->' outputs/泉州-draft/captions.srt)" = 26

@@ -9,7 +9,7 @@ body:
     id: reproduce
     attributes:
       label: 用什么命令或提示词可以复现？
-      placeholder: "例如 npx --yes github:yijiexie2002/arcfilm#v1.0.0 demo --proof"
+      placeholder: "例如 npx --yes github:yijiexie2002/arcfilm#v1.1.0 demo --proof"
     validations:
       required: true
   - type: textarea

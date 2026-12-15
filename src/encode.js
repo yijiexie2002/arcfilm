@@ -12,7 +12,8 @@ function findEncoder() {
     } catch {}
   }
   for (const cmd of candidates) {
-    if (spawnSync(cmd, ['-version'], { stdio: 'ignore', windowsHide: true }).status === 0) return cmd
+    if (spawnSync(cmd, ['-version'], { stdio: 'ignore', windowsHide: true }).status === 0)
+      return cmd
   }
   throw Error('需要带 libx264 的 FFmpeg。请安装 ffmpeg，或设置 FFMPEG_PATH。')
 }
@@ -67,7 +68,7 @@ function checkLength(bin, file, seconds) {
     throw Error('--copy-audio 要求音轨与片长相符，允许多出 0.1 秒编码尾音。去掉此参数可截取配乐。')
 }
 
-async function encode({ bin, video, film, width, music, copyAudio }, frames) {
+async function encode({ bin, video, film, width, music, copyAudio, results }, frames) {
   const seconds = film.totalFrames / film.fps
   const args = [
     '-nostdin',
@@ -93,13 +94,13 @@ async function encode({ bin, video, film, width, music, copyAudio }, frames) {
     '-map_chapters',
     '-1',
     '-vf',
-    'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=3:c0f=t+u',
+    'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,noise=c0s=2:c0f=t+u',
     '-c:v',
     'libx264',
     '-threads',
     '6',
     '-crf',
-    width >= 1920 ? '15.5' : '17',
+    width >= 1920 ? '14.5' : '17',
     '-preset',
     width >= 1920 ? 'medium' : 'veryfast',
     '-colorspace',
@@ -116,7 +117,8 @@ async function encode({ bin, video, film, width, music, copyAudio }, frames) {
       args.push('-c:a', 'copy')
       if (probe(bin, ['-h', 'muxer=mp4']).includes('movie_timescale'))
         args.push('-movie_timescale', '48000')
-    } else args.push('-af', 'atrim=duration=' + seconds, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000')
+    } else
+      args.push('-af', 'atrim=duration=' + seconds, '-c:a', 'aac', '-b:a', '256k', '-ar', '48000')
   } else args.push('-an')
   const partial = video + '.' + randomUUID() + '.mp4'
   args.push('-metadata', 'title=' + film.title, '-movflags', '+faststart', partial)
@@ -138,6 +140,8 @@ async function encode({ bin, video, film, width, music, copyAudio }, frames) {
     if (io.status === 'rejected') throw io.reason
     if (copyAudio && hashAudio(bin, music) !== hashAudio(bin, partial))
       throw Error('复用音轨时数据校验失败。')
+    if (results?.masks)
+      results.check = await require('./verify').verify(bin, partial, width, film, results.masks)
     fs.renameSync(partial, video)
   } finally {
     fs.rmSync(partial, { force: true })

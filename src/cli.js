@@ -29,6 +29,7 @@ const help = `ArcFilm  /  一句话宣传片  ·  Node.js 20+
   --draft         缺图时用抽象图形预演，带预演字样
   --proof         只检查首帧、逐镜预览、时间表和字幕
   --width 960     画面宽度，32 的倍数。成片默认 1920，预演 960
+  --shot 序号    仅生成指定缺图，保留已有文件，跳过整片渲染
   --music 文件    使用本地音轨，默认无声
   --sync fixed    保留原切点，默认 auto 就近对齐起音
   --copy-audio    复制完整兼容音轨并校验，音乐须与影片等长
@@ -41,15 +42,31 @@ function doctor() {
   const { readFilm, imagePath } = require('./project')
   const film = readFilm(example)
   for (const shot of film.shots) {
+    if (
+      shot.plate &&
+      !require('./picture').plateId(shot, fs.readFileSync(imagePath(example, shot)))
+    )
+      throw Error('内置底图校验失败 ' + shot.image)
     if (!fs.statSync(imagePath(example, shot), { throwIfNoEntry: false })?.isFile())
       throw Error('缺少内置样片素材 ' + shot.image)
   }
-  console.log('内置样片　' + film.title + '，' + film.shots.length + ' 镜')
+  console.log(
+    '内置样片　' +
+      film.title +
+      '，' +
+      film.shots.length +
+      ' 张画面，' +
+      new Set(film.shots.map((s) => s.caption)).size +
+      ' 组题字',
+  )
   const faces = fonts()
   checkText(film, faces)
   console.log('中文字体　' + faces.han)
   const encoder = require('./encode').findEncoder()
-  const result = spawnSync(encoder, ['-hide_banner', '-encoders'], { encoding: 'utf8', windowsHide: true })
+  const result = spawnSync(encoder, ['-hide_banner', '-encoders'], {
+    encoding: 'utf8',
+    windowsHide: true,
+  })
   if (result.status !== 0 || !/\blibx264\b/.test(result.stdout))
     throw Error('需要支持 libx264 的 FFmpeg，请检查 FFMPEG_PATH。')
   console.log('FFmpeg　' + encoder + '（libx264）')
@@ -69,21 +86,39 @@ function slug(topic) {
   if (!name) throw Error('请输入有效主题。')
   return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(name) ? 'film-' + name : name
 }
-async function fill(dir, film, generate = generateImage) {
+async function fill(dir, film, generate = generateImage, number) {
   const { promptFor, imagePath } = require('./project')
-  const pending = film.shots.filter((s) => !fs.existsSync(imagePath(dir, s)))
+  if (number != null && (!Number.isInteger(number) || number < 1 || number > film.shots.length))
+    throw Error('--shot 请输入有效的画面序号。')
+  const selected = number ? [film.shots[number - 1]] : film.shots
+  for (const s of selected) {
+    const file = imagePath(dir, s)
+    if (fs.existsSync(file)) {
+      try {
+        await require('./images').readImage(file)
+      } catch {
+        throw Error('已有图片损坏，请先移走或更换 ' + s.image)
+      }
+    }
+  }
+  const pending = selected.filter((s) => !fs.existsSync(imagePath(dir, s)))
+  if (film.version === 2 && pending.some((s) => !s.source || s.identity.startsWith('待核实')))
+    throw Error('请先补齐真实题材、辨识物与 source 出处。')
   if (pending.some((s) => !s.image.endsWith('.png'))) throw Error('API 生图请用 .png 文件名。')
   if (pending.length)
-    console.log('将通过 OpenAI 生成 ' + pending.length + ' 张图，按 API 用量计费。已存在的图片会跳过。')
+    console.log(
+      '将通过 OpenAI 生成 ' + pending.length + ' 张图，按 API 用量计费。已存在的图片会跳过。',
+    )
   for (const [i, s] of pending.entries()) {
-    console.log(i + 1 + '/' + pending.length + '　' + s.caption)
+    console.log(s.image, i + 1 + '/' + pending.length + '　' + s.caption)
     await generate(promptFor(film, s), imagePath(dir, s))
   }
 }
 function options(args) {
   const flags = { help: { type: 'boolean', short: 'h' } }
   for (const k of ['ai', 'plan', 'proof', 'draft', 'copy-audio']) flags[k] = { type: 'boolean' }
-  for (const k of ['project', 'out', 'music', 'sync', 'width']) flags[k] = { type: 'string' }
+  for (const k of ['project', 'out', 'music', 'sync', 'width', 'shot'])
+    flags[k] = { type: 'string' }
   return parseArgs({ args, options: flags, allowPositionals: true })
 }
 
@@ -99,13 +134,15 @@ async function main(args = process.argv.slice(2)) {
     return doctor()
   }
   const command = ['demo', 'render', 'generate'].includes(words[0]) ? words[0] : 'new'
+  if (v.shot != null && command !== 'generate') throw Error('--shot 只适用于 generate。')
   if (command === 'demo' && (words.length !== 1 || v.project || v.plan || v.ai))
     throw Error('demo 只在本地渲染内置样片。创作新片请直接输入主题，例如「泉州宣传片」。')
   if (['render', 'generate'].includes(command) && (words.length !== 2 || v.project || v.plan))
     throw Error('请在 ' + command + ' 后指定一个已有项目目录。')
   if (command === 'render' && v.ai)
     throw Error('render 只在本地渲染。生成图片请使用 generate 目录 --ai。')
-  if (command === 'generate' && !v.ai) throw Error('generate 会调用付费生图接口，需要显式添加 --ai。')
+  if (command === 'generate' && !v.ai)
+    throw Error('generate 会调用付费生图接口，需要显式添加 --ai。')
   if (v.ai && v.draft) throw Error('预演请去掉 --ai。')
   if (
     v.width !== undefined &&
@@ -131,12 +168,15 @@ async function main(args = process.argv.slice(2)) {
     if (fs.existsSync(path.join(dir, 'film.json'))) {
       film = readFilm(dir)
       if (!bundled && (film.topic !== topic || (v.ai && film.origin !== 'ai')))
-        throw Error('已有其他项目。请用 --project 指定新目录，或用 generate 目录 --ai 补齐现有分镜。')
+        throw Error(
+          '已有其他项目。请用 --project 指定新目录，或用 generate 目录 --ai 补齐现有分镜。',
+        )
       console.log('沿用已有分镜。要更换创意，请用 --project 另存。')
     } else {
       if (v.ai)
         console.log(
-          '将请求一次 OpenAI 分镜规划，可能使用网络搜索。' + (v.plan ? '' : '随后逐镜生成 27 张图片。'),
+          '将请求一次 OpenAI 分镜规划，可能使用网络搜索。' +
+            (v.plan ? '' : '随后逐镜生成 25 张图片。'),
         )
       const plan = v.ai
         ? await planWithAI(topic, request)
@@ -160,7 +200,11 @@ async function main(args = process.argv.slice(2)) {
     const { fonts, checkText } = require('./typography')
     checkText(film, fonts())
     if (!v.proof) require('./encode').findEncoder()
-    await fill(dir, film)
+    await fill(dir, film, generateImage, v.shot == null ? undefined : Number(v.shot))
+    if (v.shot != null) {
+      console.log('单镜处理结束。已存在的图片保持原样。请运行 render 加 --proof 校对。')
+      return
+    }
   }
   if (draft) console.log('分镜预演　缺图处使用抽象图形，正式渲染须补齐素材。')
   if (!v.music) console.log('无声输出　可用 --music 接入本地配乐。')
@@ -175,6 +219,8 @@ async function main(args = process.argv.slice(2)) {
     copyAudio: !!v['copy-audio'],
   })
   console.log('逐镜预览　' + path.join(r.out, 'contact.jpg'))
+  if (film.version === 2) console.log('弧线校对　' + path.join(r.out, 'guide.jpg'))
+  if (r.video && film.version === 2) console.log('逐帧审片　' + path.join(r.out, 'review.html'))
   if (r.video) console.log('视频文件　' + r.video)
   if (r.marked) console.log('复用人工对点　' + (r.cues.length - 1) + ' / ' + (r.cues.length - 1))
   else if (v.music && v.sync !== 'fixed')

@@ -53,6 +53,10 @@ jobs:
           fi
           test -s "$out/storyboard.md"
           test -s "$out/contact.jpg"
+          test -s "$out/guide.jpg"
+          test -s "$out/quality.json"
+          test -s "$out/review.html"
+          test -s "$out/calibration.json"
 
       - name: 打包供下载
         id: bundle
@@ -68,4 +72,4 @@ jobs:
         env:
           BUNDLE_URL: ${{ steps.bundle.outputs.artifact-url }}
         run: |
-          printf '## [下载无声视频和分镜（ZIP）](%s)\n\n请在 7 天内下载。解压后先打开 MP4，再看 `storyboard.md`。\n' "$BUNDLE_URL" >> "$GITHUB_STEP_SUMMARY"
+          printf '## [下载无声视频和分镜（ZIP）](%s)\n\n请在 7 天内下载。解压后打开 review.html 审片，再看 `storyboard.md`。\n' "$BUNDLE_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -36,10 +36,9 @@ function storyboard() {
   return {
     title: '湖南·资兴',
     brand: 'ZIXING',
-    shots: Array.from({ length: 27 }, () => ({
-      caption: '回龙山日出',
-      prompt: '长焦拍摄日出前的回龙山，山脊上缘拱起，薄雾落在山腰。',
-    })),
+    shots: require('../src/plan')
+      .offlinePlan('泉州')
+      .shots.map((s) => ({ ...s, source: 'https://example.org/lake' })),
   }
 }
 
@@ -62,10 +61,12 @@ function onlyRequest(endpoint) {
   return JSON.parse(options.body)
 }
 
-test('planning requests exactly 27 shots and returns only real search and citation URLs', async () => {
+test('planning requests exactly 25 pictures and returns only real search and citation URLs', async () => {
   const plan = storyboard()
   const result = completed({ ...plan, sources: ['https://invented.example/'] })
-  result.output[0].content[0].annotations = [{ type: 'url_citation', url: 'https://example.org/ridge' }]
+  result.output[0].content[0].annotations = [
+    { type: 'url_citation', url: 'https://example.org/ridge' },
+  ]
   result.output.unshift(
     { type: 'reasoning' },
     {
@@ -91,20 +92,25 @@ test('planning requests exactly 27 shots and returns only real search and citati
   assert.deepEqual(JSON.parse(body.input), { topic: '资兴', request: '从山脊开始' })
   assert.equal(body.store, false)
   assert.deepEqual(body.tools, [{ type: 'web_search' }])
-  assert.equal(body.max_tool_calls, 4)
+  assert.equal(body.max_tool_calls, 12)
   assert.deepEqual(body.include, ['web_search_call.action.sources'])
   const { format } = body.text
   assert.equal(format.type, 'json_schema')
   assert.equal(format.strict, true)
-  assert.equal(format.schema.properties.shots.minItems, 27)
-  assert.equal(format.schema.properties.shots.maxItems, 27)
+  assert.equal(format.schema.properties.shots.minItems, 25)
+  assert.equal(format.schema.properties.shots.maxItems, 25)
 })
 
 test('both model overrides work and exactly one PNG is saved to a nested path', async (t) => {
   process.env.ARCFILM_TEXT_MODEL = 'test-planner'
   process.env.ARCFILM_IMAGE_MODEL = 'test-image'
-  fetch.mock.mockImplementation(async () => Response.json(completed(storyboard())))
-  assert.deepEqual((await planWithAI('资兴')).sources, [])
+  const mock = completed(storyboard())
+  mock.output.push({
+    type: 'web_search_call',
+    action: { sources: [{ url: 'https://example.org/lake' }] },
+  })
+  fetch.mock.mockImplementation(async () => Response.json(mock))
+  assert.deepEqual((await planWithAI('资兴')).sources, ['https://example.org/lake'])
   assert.equal(onlyRequest('responses').model, 'test-planner')
 
   fetch.mock.resetCalls()
@@ -137,9 +143,12 @@ test('incomplete, refused and invalid storyboards cannot trigger a partial produ
   const plan = storyboard()
   for (const [response, error] of [
     [{ ...completed(plan), status: 'incomplete' }, /未完成/],
-    [{ status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal' }] }] }, /未接受/],
+    [
+      { status: 'completed', output: [{ type: 'message', content: [{ type: 'refusal' }] }] },
+      /未接受/,
+    ],
     [{ status: 'completed', output: [] }, /JSON/],
-    [completed({ ...plan, shots: plan.shots.slice(1) }), /27/],
+    [completed({ ...plan, shots: plan.shots.slice(1) }), /25/],
     [completed({ ...plan, brand: '资兴' }), /英文字标/],
     [completed({ ...plan, shots: [{ caption: '夕阳' }, ...plan.shots.slice(1)] }), /3 至 6/],
     [
@@ -156,7 +165,9 @@ test('truncated PNG data does not replace a previous frame', async (t) => {
   const dest = await framePath(t)
   await fs.mkdir(path.dirname(dest))
   await fs.writeFile(dest, 'previous')
-  fetch.mock.mockImplementation(async () => Response.json({ data: [{ b64_json: png.slice(0, 40) }] }))
+  fetch.mock.mockImplementation(async () =>
+    Response.json({ data: [{ b64_json: png.slice(0, 40) }] }),
+  )
   await assert.rejects(generateImage('山脊', dest), /PNG/)
   assert.equal(onlyRequest('images/generations').model, 'gpt-image-2.5-flare')
   assert.equal(await fs.readFile(dest, 'utf8'), 'previous')
@@ -180,4 +191,44 @@ test('rate limits, credential errors and timeouts do not leak secrets or retry',
     (error) => error.message.includes('超时') && !error.message.includes(fakeKey),
   )
   assert.equal(fetch.mock.callCount(), 3)
+})
+
+test('a caBX PNG containing an SVG thumbnail survives generation and local decoding', async (t) => {
+  const { createCanvas } = require('@napi-rs/canvas')
+  const { readImage } = require('../src/images')
+  const bytes = createCanvas(128, 72).toBuffer('image/png')
+  const data = Buffer.from('caBXsample <svg></svg>')
+  const chunk = Buffer.alloc(data.length + 8)
+  chunk.writeUInt32BE(data.length - 4)
+  data.copy(chunk, 4)
+  let crc = -1
+  for (const n of data) {
+    crc ^= n
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0)
+  }
+  chunk.writeUInt32BE(~crc >>> 0, chunk.length - 4)
+  const full = Buffer.concat([bytes.subarray(0, 33), chunk, bytes.subarray(33)])
+  const dest = await framePath(t)
+  fetch.mock.mockImplementation(async () =>
+    Response.json({ data: [{ b64_json: full.toString('base64') }] }),
+  )
+  await generateImage('test', dest)
+  const loaded = await readImage(dest)
+  assert.equal(loaded.img.width, 128)
+  assert.deepEqual(loaded.bytes, full)
+  await fs.writeFile(dest, '<svg/>')
+  await assert.rejects(readImage(dest), /PNG/)
+})
+test('rejects unverified per-shot URLs and accidental repeated titles', async () => {
+  const plan = storyboard()
+  fetch.mock.mockImplementation(async () => Response.json(completed(plan)))
+  await assert.rejects(planWithAI('泉州'), /检索出处/)
+  plan.shots[2].caption = plan.shots[1].caption
+  const response = completed(plan)
+  response.output.push({
+    type: 'web_search_call',
+    action: { sources: [{ url: 'https://example.org/lake' }] },
+  })
+  fetch.mock.mockImplementation(async () => Response.json(response))
+  await assert.rejects(planWithAI('泉州'), /题字重复/)
 })

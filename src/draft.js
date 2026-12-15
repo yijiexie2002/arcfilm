@@ -31,7 +31,9 @@ function study(i) {
       offset = 135 * Math.sin(i * 2.31 + j)
     c.beginPath()
     c.moveTo(-120, 690)
-    c.quadraticCurveTo(640 + offset, a - 330, 1400, 690)
+    if (j === 0) {
+      for (let x = 0; x <= 1280; x += 2) c.lineTo(x, require('./compose').arc(x * 1.5) / 1.5)
+    } else c.quadraticCurveTo(640 + offset, a - 250, 1400, 690)
     c.lineTo(1400, 800)
     c.lineTo(-120, 800)
     c.closePath()

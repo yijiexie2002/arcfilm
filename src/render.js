@@ -1,6 +1,6 @@
 const fs = require('node:fs')
 const path = require('node:path')
-const { createCanvas, loadImage } = require('@napi-rs/canvas')
+const { createCanvas } = require('@napi-rs/canvas')
 const { fonts, chooseInk, checkText } = require('./typography')
 const { effects } = require('./effects')
 const { artwork } = require('./closing')
@@ -61,7 +61,16 @@ async function* draw({ film, dir, width, cues, proof, draft, faces, results }) {
   const shots = film.shots.map((s, i) => prepareShot(s, cues[i], film.fps))
   const [, brand, loop] = cues.slice(-3)
   const fx = effects(c),
-    art = artwork({ c, frame, fonts: faces, film, shots, fx, brandAt: brand.frame, loopAt: loop.frame })
+    art = artwork({
+      c,
+      frame,
+      fonts: faces,
+      film,
+      shots,
+      fx,
+      brandAt: brand.frame,
+      loopAt: loop.frame,
+    })
   for (const [i, cue] of cues.entries()) {
     const sh = shots[i],
       { frame: start, stop } = cue
@@ -72,9 +81,9 @@ async function* draw({ film, dir, width, cues, proof, draft, faces, results }) {
         sh.img = study(i)
         sh.key = 'none'
       } else {
-        // Read bytes only. Never treat project data as a URL or as executable code.
+        // Use the same local raster decoder as v2.
         try {
-          sh.img = await loadImage(fs.readFileSync(file))
+          sh.img = (await require('./images').readImage(file)).img
         } catch {
           throw Error('第 ' + (i + 1) + ' 镜无法解码，请检查 ' + file)
         }
@@ -164,11 +173,40 @@ async function render(
   if (music && path.resolve(music) === video) throw Error('输出路径不能覆盖输入音轨。')
   fs.mkdirSync(out, { recursive: true })
   const results = {}
-  const frames = draw({ film, dir, width, cues, proof, draft, faces, results })
+  const drawFrames = film.version === 2 ? require('./picture').picture : draw
+  const frames = drawFrames({ film, dir, width, cues, proof, draft, faces, results })
   if (proof) await frames.next()
-  else await encode({ bin, video, film, width, music, copyAudio }, frames)
+  else await encode({ bin, video, film, width, music, copyAudio, results }, frames)
   fs.writeFileSync(path.join(out, 'first.jpg'), results.first)
   fs.writeFileSync(path.join(out, 'contact.jpg'), results.contact)
+  if (results.guide) {
+    if (!proof) {
+      fs.writeFileSync(
+        path.join(out, 'review.html'),
+        require('./review').review(film, cues, draft, results.lenses),
+      )
+      fs.writeFileSync(
+        path.join(out, 'quality.json'),
+        JSON.stringify(
+          {
+            ...results.check,
+            draft,
+            shots: film.shots.length,
+            groups: new Set(film.shots.map((s) => s.caption)).size,
+            beats: cues.length - 3,
+            warnings: results.lenses.filter((l) => l.warning).map((l) => l.image),
+          },
+          null,
+          2,
+        ) + '\n',
+      )
+    }
+    fs.writeFileSync(path.join(out, 'guide.jpg'), results.guide)
+    fs.writeFileSync(
+      path.join(out, 'calibration.json'),
+      JSON.stringify(results.lenses, null, 2) + '\n',
+    )
+  }
   writeTimeline(out, film, cues)
   return { out, video: proof ? null : video, cues, faces, marked }
 }

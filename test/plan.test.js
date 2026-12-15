@@ -48,7 +48,7 @@ test('cleans separators, traversal and multiline input, rejects missing subjects
   assert.throws(() => offlinePlan('  '), /主题/)
 })
 
-test('Quanzhou aliases share a researched 27-shot local story', () => {
+test('Quanzhou aliases share a researched 25-picture local story', () => {
   const plan = offlinePlan('泉州')
   assert.equal(plan.title, '福建·泉州')
   assert.equal(plan.brand, 'Quanzhou')
@@ -58,7 +58,7 @@ test('Quanzhou aliases share a researched 27-shot local story', () => {
   assert.ok(plan.sources.length > 0)
   for (const source of plan.sources) assert.equal(new URL(source).protocol, 'https:')
   assert.equal(plan.shots[0].caption, '泉州湾破晓')
-  assert.equal(plan.shots.at(-1).caption, '泉州湾夜潮')
+  assert.equal(plan.shots.at(-1).caption, '祥芝渔港')
   for (const caption of ['蟳埔簪花围', '面线糊', '德化白瓷', '南音琵琶']) {
     assert.ok(plan.shots.some((shot) => shot.caption === caption))
   }
@@ -77,9 +77,9 @@ test('unrecognized topics use an editable study without claiming local facts', (
 test('plans have independent, captioned frames and no shared mutable state', () => {
   for (const name of ['泉州', '咖啡', 'Studio A & B']) {
     const plan = offlinePlan(name)
-    assert.equal(plan.shots.length, 27)
-    assert.equal(new Set(plan.shots.map((s) => s.caption)).size, 27)
-    assert.equal(new Set(plan.shots.map((s) => s.prompt)).size, 27)
+    assert.equal(plan.shots.length, 25)
+    assert.equal(new Set(plan.shots.map((s) => s.caption)).size, 23)
+    assert.equal(new Set(plan.shots.map((s) => s.prompt)).size, 25)
     for (const shot of plan.shots) {
       assert.match(shot.caption, /^\p{Script=Han}{3,6}$/u)
       assert.ok(shot.prompt.trim().length > 20)

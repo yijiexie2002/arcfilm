@@ -1,7 +1,7 @@
 {
   "name": "arcfilm",
-  "version": "1.0.0",
-  "description": "一句话生成宣传片。27 个匹配剪辑镜头、弧形题字、音乐对点与循环片尾。",
+  "version": "1.1.0",
+  "description": "一句话生成宣传片。23 组题字、25 张图、27 个节奏点、弧形题字、音乐对点与循环片尾。",
   "license": "MIT",
   "private": true,
   "type": "commonjs",

@@ -6,7 +6,14 @@ const path = require('node:path')
 const os = require('node:os')
 const { execFileSync } = require('node:child_process')
 const { createCanvas } = require('@napi-rs/canvas')
-const { readFilm, createFilm, timeline, validate, saveFilm, writeTimeline } = require('../src/project')
+const {
+  readFilm,
+  createFilm,
+  timeline,
+  validate,
+  saveFilm,
+  writeTimeline,
+} = require('../src/project')
 const { offlinePlan } = require('../src/plan')
 const { render } = require('../src/render')
 const { fonts, checkText } = require('../src/typography')
@@ -22,10 +29,10 @@ function temporary(t) {
 const example = path.join(__dirname, '..', 'examples', 'zixing')
 const plan = () => createFilm('泉州', offlinePlan('泉州'))
 
-test('fourth edit covers all 500 frames and closes on the opening caption', (t) => {
+test('fifth edit covers all 500 frames and closes on the opening caption', (t) => {
   const film = readFilm(example),
     cuts = timeline(film)
-  assert.equal(film.shots.length, 27)
+  assert.equal(film.shots.length, 25)
   assert.equal(film.fps, 25)
   assert.equal(cuts.length, 30)
   assert.equal(cuts[0].frame, 0)
@@ -68,7 +75,7 @@ test('rejects invalid cuts, asset traversal and missing plates', async (t) => {
   }
   const dir = temporary(t)
   saveFilm(dir, plan(), 'offline')
-  await assert.rejects(render(dir, { proof: true }), /缺 27/)
+  await assert.rejects(render(dir, { proof: true }), /缺 25/)
   await assert.rejects(main(['generate', dir]), /--ai/)
   await assert.rejects(main(['render', dir, '--ai']), /本地/)
 })
@@ -89,15 +96,16 @@ test('resume skips existing art and sends the shared composition instructions', 
   film.shots = film.shots.slice(0, 2)
   saveFilm(dir, film, 'offline')
   const first = path.join(dir, film.shots[0].image)
-  fs.writeFileSync(first, 'preserved')
+  const preserved = createCanvas(20, 20).toBuffer('image/png')
+  fs.writeFileSync(first, preserved)
   const calls = []
   await fill(dir, film, async (...args) => calls.push(args))
   assert.equal(calls.length, 1)
   assert.ok(calls[0][0].includes(film.style) && calls[0][0].includes(film.shots[1].prompt))
   assert.equal(calls[0][1], path.join(dir, 'images', '02.png'))
-  assert.equal(fs.readFileSync(first, 'utf8'), 'preserved')
+  assert.deepEqual(fs.readFileSync(first), preserved)
 })
-test('one sentence through mocked planning and 27 images to a local contact sheet', async (t) => {
+test('one sentence through mocked planning and 25 images to a local contact sheet', async (t) => {
   t.mock.method(console, 'log', () => {})
   const root = temporary(t),
     dir = path.join(root, 'quanzhou'),
@@ -121,7 +129,10 @@ test('one sentence through mocked planning and 27 images to a local contact shee
       plans++
       return Response.json({
         status: 'completed',
-        output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(p) }] }],
+        output: [
+          { type: 'web_search_call', action: { sources: p.sources.map((url) => ({ url })) } },
+          { type: 'message', content: [{ type: 'output_text', text: JSON.stringify(p) }] },
+        ],
       })
     }
     assert.ok(url.endsWith('/images/generations'))
@@ -140,7 +151,7 @@ test('one sentence through mocked planning and 27 images to a local contact shee
     '--proof',
   ])
   assert.equal(plans, 1)
-  assert.equal(images, 27)
+  assert.equal(images, 25)
   assert.equal(r.cues.length, 30)
   assert.equal(r.video, null)
   assert.ok(fs.existsSync(path.join(out, 'contact.jpg')))
@@ -188,7 +199,7 @@ test('an editable Zixing plan preserves subjects without enabling plate-specific
   const dir = temporary(t)
   await main(['资兴的宣传片', '--plan', '--project', dir])
   const film = readFilm(dir)
-  assert.equal(film.shots[7].caption, '资兴砍肉粉')
+  assert.equal(film.shots[6].caption, '资兴砍肉粉')
   assert.equal(film.title, '湖南·资兴')
   assert.ok(film.shots.every((s) => !['sunrise', 'lake', 'sunset'].includes(s.effect)))
 })
